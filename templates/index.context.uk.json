@@ -24,6 +24,11 @@
       "settings": {},
       "blocks": {}
     },
+    "banner_allpieces": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
     "early_bird_mobile": {
       "settings": {
         "image": "shopify://shop_images/BROQ-tap-uk-web-06s.gif",
