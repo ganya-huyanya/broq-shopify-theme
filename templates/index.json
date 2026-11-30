@@ -17,7 +17,7 @@
           "settings": {
             "button_label": "ВСІ ПРИКРАСИ",
             "button_url": "shopify://collections/view-all",
-            "color_button": "btn btn--outline-alt",
+            "color_button": "btn btn--outline",
             "secondary_button_label": "",
             "secondary_button_url": "",
             "floating_button_label": ""
@@ -26,10 +26,6 @@
       },
       "block_order": [
         "buttons_allpieces"
-      ],
-      "custom_css": [
-        ".btn {color: #000000 !important; border-color: #000000 !important; background-color: transparent !important;}",
-        ".btn * {color: #000000 !important;}"
       ],
       "name": "Banner: All Pieces",
       "settings": {
