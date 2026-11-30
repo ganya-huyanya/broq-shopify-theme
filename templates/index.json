@@ -27,7 +27,11 @@
       "block_order": [
         "buttons_allpieces"
       ],
-      "name": "Banner: All Pieces (desktop)",
+      "custom_css": [
+        ".btn {color: #000000 !important; border-color: #000000 !important; background-color: transparent !important;}",
+        ".btn * {color: #000000 !important;}"
+      ],
+      "name": "Banner: All Pieces",
       "settings": {
         "url": "shopify://collections/view-all",
         "image_background_desktop": "shopify://shop_images/broq-all-pieces-desktop.jpg",
