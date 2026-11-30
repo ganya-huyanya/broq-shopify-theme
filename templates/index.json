@@ -15,9 +15,12 @@
         "buttons_allpieces": {
           "type": "buttons",
           "settings": {
-            "button_label": "View all pieces",
+            "button_label": "ВСІ ПРИКРАСИ",
             "button_url": "shopify://collections/view-all",
-            "color_button": "btn"
+            "color_button": "btn btn--outline-alt",
+            "secondary_button_label": "",
+            "secondary_button_url": "",
+            "floating_button_label": ""
           }
         }
       },
