@@ -1,5 +1,3 @@
-{%- comment -%} Black Friday: discounted copies (eb-copy) are shown everywhere; their full-price originals (eb-original) are hidden {%- endcomment -%}
-{%- if product.tags contains 'eb-original' -%}{%- else -%}
 <!-- snippets/component__product-featured-item.liquid -->
 {% comment %}
   This snippet is used to display a product thumbnail with four product photos. It accepts a liquid product object as an argument.
@@ -977,4 +975,3 @@
     {{ product_price_and_add }}
   </div>
 </div>
-{%- endif -%}

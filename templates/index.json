@@ -134,7 +134,7 @@
       "type": "product-grid",
       "name": "t:sections.product_grid.name",
       "settings": {
-        "collection": "early-bird",
+        "collection": "home",
         "products_count": 6,
         "heading": "",
         "content": "",
