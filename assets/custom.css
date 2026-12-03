@@ -579,3 +579,38 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 .btn--invert-dark * {
   color: #ffffff;
 }
+
+/* Solid white button with black text (banner / section button colour option) */
+.btn--invert-light {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.btn--invert-light * {
+  color: #000000;
+}
+
+/* Obsidian navigation CTA: black pill with white text in the header menus */
+.header__link.nav__cta {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 7px 16px;
+  margin: 14px 0;
+  line-height: 1.2;
+}
+
+.header__link.nav__cta:hover {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.nav__cta--bar {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.nav__cta--bar span,
+.nav__cta--bar:hover {
+  color: #ffffff;
+}

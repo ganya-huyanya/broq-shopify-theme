@@ -59,28 +59,14 @@
     "banner_dJaAdQ": {
       "type": "banner",
       "blocks": {
-        "heading_iHeDUn": {
-          "type": "heading",
-          "settings": {
-            "content": "Heading",
-            "font_size_mobile": 34,
-            "font_size_desktop": 50
-          }
-        },
-        "content_ERCWKW": {
-          "type": "content",
-          "settings": {
-            "content": "<p>Describe a product, make announcements, or welcome customers to your store.</p>"
-          }
-        },
         "buttons_GDJRHr": {
           "type": "buttons",
           "settings": {
-            "button_label": "Button",
-            "button_url": "shopify://collections/all",
-            "color_button": "btn",
-            "secondary_button_label": "Button",
-            "secondary_button_url": "shopify://collections/all",
+            "button_label": "OBSIDIAN",
+            "button_url": "shopify://collections/obsidian",
+            "color_button": "btn btn--invert-light",
+            "secondary_button_label": "",
+            "secondary_button_url": "",
             "secondary_color_button": "btn btn--neutral",
             "floating_button_label": "",
             "floating_button_url": "",
@@ -89,15 +75,13 @@
         }
       },
       "block_order": [
-        "heading_iHeDUn",
-        "content_ERCWKW",
         "buttons_GDJRHr"
       ],
-      "name": "t:sections.banner.name",
+      "name": "Banner: Obsidian (desktop)",
       "settings": {
         "url": "",
         "video_background": "shopify://files/videos/obsidian-banner-desktop.mp4",
-        "show_image": true,
+        "show_image": false,
         "show_video_background_mobile": true,
         "layout_y_spacing": "min-h-[450px] md:min-h-[550px]",
         "color_scheme": "color__bg-overlay-1 color__text",
@@ -107,12 +91,12 @@
         "enable_background_overlay": false,
         "style_border": "border--b-width",
         "layout_y_alignment": "items-end",
-        "layout_x_alignment": "justify-start",
+        "layout_x_alignment": "justify-center text-center",
         "enable_header_overlap": false,
         "enable_margin": true,
         "enable_border_margin": false,
         "enable_max_width": true,
-        "visibility": ""
+        "visibility": "hidden md:block"
       }
     },
     "banner_rNh7AG": {
@@ -731,11 +715,55 @@
         "enable_margin": true,
         "visibility": ""
       }
+    },
+    "banner_obsidian_mobile": {
+      "type": "banner",
+      "blocks": {
+        "buttons_GDJRHr": {
+          "type": "buttons",
+          "settings": {
+            "button_label": "OBSIDIAN",
+            "button_url": "shopify://collections/obsidian",
+            "color_button": "btn btn--invert-light",
+            "secondary_button_label": "",
+            "secondary_button_url": "",
+            "secondary_color_button": "btn btn--neutral",
+            "floating_button_label": "",
+            "floating_button_url": "",
+            "floating_color_button": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "buttons_GDJRHr"
+      ],
+      "name": "Banner: Obsidian (mobile)",
+      "settings": {
+        "url": "",
+        "video_background": "shopify://files/videos/obsidian-banner-mobile.mp4",
+        "show_image": false,
+        "show_video_background_mobile": true,
+        "layout_y_spacing": "banner--h-l",
+        "color_scheme": "color__bg-overlay-1 color__text",
+        "color_text": "color__light",
+        "color_border": "color__border-divider-1",
+        "enable_gradient": true,
+        "enable_background_overlay": false,
+        "style_border": "border--b-width",
+        "layout_y_alignment": "items-end",
+        "layout_x_alignment": "justify-center text-center",
+        "enable_header_overlap": false,
+        "enable_margin": true,
+        "enable_border_margin": false,
+        "enable_max_width": true,
+        "visibility": "md:hidden"
+      }
     }
   },
   "order": [
     "banner_allpieces",
     "banner_dJaAdQ",
+    "banner_obsidian_mobile",
     "banner_rNh7AG",
     "banner_EDtP3B",
     "product_grid_ywfYzh",

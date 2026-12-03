@@ -120,6 +120,7 @@
               {{ section.settings.bar_font }}
               {% if link.child_active %}!underline{% endif %}
               {% if link.active %}!underline{% endif %}
+              {% if link.url contains 'collections/obsidian' %}nav__cta{% endif %}
             "
             {% if link.url contains 'collections/all' or link.url contains 'collections/view-all' %}
               {% comment %}
