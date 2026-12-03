@@ -568,3 +568,14 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 .bq-empty__price { color: #777; }
 .bq-empty__plus { font-size: 22px; line-height: 1; padding: 0 6px; }
 /* END BROQ EMPTY CART */
+
+/* Solid black button with white text (banner / section button colour option) */
+.btn--invert-dark {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+
+.btn--invert-dark * {
+  color: #ffffff;
+}

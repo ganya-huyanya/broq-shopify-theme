@@ -18,9 +18,9 @@
             "button_label": "VIEW ALL PIECES",
             "button_url": "shopify://collections/view-all",
             "color_button": "btn btn--outline-alt",
-            "secondary_button_label": "",
-            "secondary_button_url": "",
-            "secondary_color_button": "btn btn--neutral",
+            "secondary_button_label": "OBSIDIAN",
+            "secondary_button_url": "shopify://collections/obsidian",
+            "secondary_color_button": "btn btn--invert-dark",
             "floating_button_label": "",
             "floating_button_url": "",
             "floating_color_button": "btn"
@@ -31,7 +31,7 @@
         "buttons_allpieces"
       ],
       "custom_css": [
-        ".btn {border-width: 2px; margin-left: 48px;}"
+        ".btn {border-width: 2px;} .flex > .btn:first-child {margin-left: 48px;}"
       ],
       "name": "Banner: All Pieces",
       "settings": {

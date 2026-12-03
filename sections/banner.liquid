@@ -343,7 +343,13 @@
                       {{ block.settings.secondary_button_label }}
                     </a>
                   {% else %}
-                    <button class="{{ block.settings.secondary_color_button }}">
+                    <button
+                      type="button"
+                      class="{{ block.settings.secondary_color_button }}"
+                      {% unless block.settings.secondary_button_url == blank %}
+                        data-banner-link="{{ block.settings.secondary_button_url }}"
+                      {% endunless %}
+                    >
                       {{ block.settings.secondary_button_label }}
                     </button>
                   {% endif %}
@@ -696,6 +702,22 @@
 
   {% if section.settings.url == blank %}</div>{% else %}</a>{% endif %}
 </section>
+
+{% unless section.settings.url == blank %}
+  <script>
+    (function () {
+      var banner = document.getElementById({{ section.id | json }});
+      if (!banner) return;
+      banner.querySelectorAll('[data-banner-link]').forEach(function (button) {
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.location.href = button.getAttribute('data-banner-link');
+        });
+      });
+    })();
+  </script>
+{% endunless %}
 
 {% schema %}
 {
@@ -1136,6 +1158,10 @@
               "label": "t:general.settings.color_button.inverted_outline.label"
             },
             {
+              "value": "btn btn--invert-dark",
+              "label": "Black, white text"
+            },
+            {
               "value": "btn btn--minimal",
               "label": "t:general.settings.color_button.link.label"
             },
@@ -1196,6 +1222,10 @@
               "label": "t:general.settings.color_button.inverted_outline.label"
             },
             {
+              "value": "btn btn--invert-dark",
+              "label": "Black, white text"
+            },
+            {
               "value": "btn btn--minimal",
               "label": "t:general.settings.color_button.link.label"
             },
@@ -1252,6 +1282,10 @@
             {
               "value": "btn btn--outline-alt",
               "label": "t:general.settings.color_button.inverted_outline.label"
+            },
+            {
+              "value": "btn btn--invert-dark",
+              "label": "Black, white text"
             },
             {
               "value": "btn btn--minimal",
