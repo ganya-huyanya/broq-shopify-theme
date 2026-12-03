@@ -62,9 +62,9 @@
         "buttons_GDJRHr": {
           "type": "buttons",
           "settings": {
-            "button_label": "OBSIDIAN",
+            "button_label": "Коллекцію",
             "button_url": "shopify://collections/obsidian",
-            "color_button": "btn btn--invert-light",
+            "color_button": "btn btn--outline",
             "secondary_button_label": "",
             "secondary_button_url": "",
             "secondary_color_button": "btn btn--neutral",
@@ -97,7 +97,10 @@
         "enable_border_margin": false,
         "enable_max_width": true,
         "visibility": "hidden md:block"
-      }
+      },
+      "custom_css": [
+        ".btn--outline {border-width: 1px;}"
+      ]
     },
     "banner_rNh7AG": {
       "type": "banner",
@@ -722,9 +725,9 @@
         "buttons_GDJRHr": {
           "type": "buttons",
           "settings": {
-            "button_label": "OBSIDIAN",
+            "button_label": "Коллекцію",
             "button_url": "shopify://collections/obsidian",
-            "color_button": "btn btn--invert-light",
+            "color_button": "btn btn--outline",
             "secondary_button_label": "",
             "secondary_button_url": "",
             "secondary_color_button": "btn btn--neutral",
@@ -757,7 +760,10 @@
         "enable_border_margin": false,
         "enable_max_width": true,
         "visibility": "md:hidden"
-      }
+      },
+      "custom_css": [
+        ".btn--outline {border-width: 1px;}"
+      ]
     }
   },
   "order": [
