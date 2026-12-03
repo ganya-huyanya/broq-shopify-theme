@@ -669,25 +669,9 @@
         "enable_margin": true,
         "visibility": ""
       }
-    },
-    "early_bird_mobile": {
-      "type": "early-bird-mobile",
-      "settings": {
-        "image": "shopify://shop_images/BROQ-tap-uk-web-06s.gif",
-        "still_image": "shopify://shop_images/BROQ-tap-uk-still.jpg",
-        "signup_page": "early-access",
-        "image_en": "shopify://shop_images/BROQ-tap-en-web-06s.gif",
-        "still_image_en": "shopify://shop_images/BROQ-tap-en-still.jpg",
-        "desktop_image": "shopify://shop_images/BROQ-desktop-uk-1920-06s.gif",
-        "desktop_still_image": "shopify://shop_images/BROQ-desktop-uk-still.jpg",
-        "desktop_image_en": "shopify://shop_images/BROQ-desktop-en-1920-06s.gif",
-        "desktop_still_image_en": "shopify://shop_images/BROQ-desktop-en-still.jpg"
-      },
-      "disabled": true
     }
   },
   "order": [
-    "early_bird_mobile",
     "banner_allpieces",
     "banner_rNh7AG",
     "banner_EDtP3B",
