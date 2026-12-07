@@ -121,6 +121,7 @@
               {% if link.child_active %}!underline{% endif %}
               {% if link.active %}!underline{% endif %}
               {% if link.url contains 'collections/obsidian' %}nav__cta{% endif %}
+              {% if link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}
             "
             {% if link.url contains 'collections/all' or link.url contains 'collections/view-all' %}
               {% comment %}

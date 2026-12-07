@@ -614,3 +614,21 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 .nav__cta--bar:hover {
   color: #ffffff;
 }
+
+/* Ready to Ship navigation CTA: dark burgundy pill highlighting the in-stock category */
+.header__link.nav__cta--ready,
+.nav__cta--ready {
+  background-color: #6b1717;
+  color: #e5401f;
+}
+
+.header__link.nav__cta--ready:hover,
+.nav__cta--ready:hover {
+  opacity: 1;
+  color: #e5401f;
+}
+
+.nav__cta--ready span,
+.nav__cta--ready * {
+  color: #e5401f;
+}

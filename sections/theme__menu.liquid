@@ -339,6 +339,7 @@
                   py-4
                 {% endif %}
                 {% if link.url contains 'collections/obsidian' %}nav__cta nav__cta--bar{% endif %}
+                {% if link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--bar nav__cta--ready{% endif %}
               "
               href="{{ link.url }}">
                 <span class="{{ section.settings.main_font }}">
