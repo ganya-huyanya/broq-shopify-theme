@@ -45,7 +45,9 @@
       "blocks": {
         "buttons_GDJRHr": {
           "settings": {
-            "button_label": "OBSIDIAN DROP"
+            "button_label": "OBSIDIAN DROP",
+            "color_button": "btn btn--outline-alt",
+            "secondary_button_url": "shopify://collections/obsidian"
           }
         }
       }
