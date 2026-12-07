@@ -39,6 +39,16 @@
           }
         }
       }
+    },
+    "banner_obsidian_mobile": {
+      "settings": {},
+      "blocks": {
+        "buttons_GDJRHr": {
+          "settings": {
+            "button_label": "OBSIDIAN DROP"
+          }
+        }
+      }
     }
   },
   "order": [
