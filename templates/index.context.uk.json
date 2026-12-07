@@ -28,6 +28,17 @@
         "spacing_top": 0
       },
       "blocks": {}
+    },
+    "banner_dJaAdQ": {
+      "settings": {},
+      "blocks": {
+        "buttons_GDJRHr": {
+          "settings": {
+            "button_label": "OBSIDIAN DROP",
+            "color_button": "btn btn--outline-alt"
+          }
+        }
+      }
     }
   },
   "order": [
