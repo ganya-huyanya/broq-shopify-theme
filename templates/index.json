@@ -63,7 +63,7 @@
         "buttons_GDJRHr": {
           "type": "buttons",
           "settings": {
-            "button_label": "Коллекцію",
+            "button_label": "КОЛЕКЦІЯ",
             "button_url": "shopify://collections/obsidian",
             "color_button": "btn btn--outline",
             "secondary_button_label": "",
@@ -726,7 +726,7 @@
         "buttons_GDJRHr": {
           "type": "buttons",
           "settings": {
-            "button_label": "Коллекцію",
+            "button_label": "КОЛЕКЦІЯ",
             "button_url": "shopify://collections/obsidian",
             "color_button": "btn btn--outline",
             "secondary_button_label": "",
