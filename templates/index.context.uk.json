@@ -13,10 +13,9 @@
   },
   "parent": "index.json",
   "sections": {
-    "text_H89eWg": {
-      "settings": {
-        "spacing_top": 0
-      },
+    "banner_allpieces": {
+      "disabled": false,
+      "settings": {},
       "blocks": {}
     },
     "banner_EDtP3B": {
@@ -24,16 +23,15 @@
       "settings": {},
       "blocks": {}
     },
-    "banner_allpieces": {
-      "disabled": false,
-      "settings": {},
+    "text_H89eWg": {
+      "settings": {
+        "spacing_top": 0
+      },
       "blocks": {}
     }
   },
   "order": [
     "banner_allpieces",
-    "banner_dJaAdQ",
-    "banner_obsidian_mobile",
     "banner_EDtP3B",
     "product_grid_ywfYzh",
     "text_H89eWg",
@@ -44,6 +42,9 @@
     "17791715867b32cd61",
     "17374884328bbe0cd8",
     "tabs_6tLgFB",
-    "text_9F4Ch8"
+    "text_9F4Ch8",
+    "banner_obsidian_mobile",
+    "banner_dJaAdQ",
+    "banner_rNh7AG"
   ]
 }

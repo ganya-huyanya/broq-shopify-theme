@@ -13,12 +13,6 @@
   },
   "parent": "index.json",
   "sections": {
-    "product_grid_ywfYzh": {
-      "settings": {
-        "collection": "secret-infante"
-      },
-      "blocks": {}
-    },
     "banner_allpieces": {
       "disabled": false,
       "settings": {},
@@ -27,8 +21,6 @@
   },
   "order": [
     "banner_allpieces",
-    "banner_dJaAdQ",
-    "banner_obsidian_mobile",
     "banner_rNh7AG",
     "product_grid_ywfYzh",
     "navigation_slider_g3FF3z",
@@ -38,6 +30,10 @@
     "text_H89eWg",
     "tabs_6tLgFB",
     "text_9F4Ch8",
-    "17791715867b32cd61"
+    "17791715867b32cd61",
+    "banner_obsidian_mobile",
+    "banner_dJaAdQ",
+    "marquee_cjQ839",
+    "logo_list_dUiA6d"
   ]
 }
