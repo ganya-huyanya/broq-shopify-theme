@@ -262,6 +262,7 @@
                           {{ section.settings.main_font }}
                           {{ section.settings.main_color_border }}
                           {% if child_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--bar nav__cta--ready{% endif %}
+                          {% if child_link.url contains 'collections/view-all' %}nav__cta nav__cta--bar nav__cta--all{% endif %}
                         "
                         href="{{ child_link.url }}">
                         {{ child_link.title }}

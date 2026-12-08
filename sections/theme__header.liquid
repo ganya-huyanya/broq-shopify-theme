@@ -172,12 +172,12 @@
                             {{ section.settings.dropdown_color_border }}
                           {% endunless %}
                         ">
-                        <a class="flex w-full items-center justify-between px-4 py-2 font-bold no-underline md:px-6 {% if child_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}"
+                        <a class="flex w-full items-center justify-between px-4 py-2 font-bold no-underline md:px-6 {% if child_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}{% if child_link.url contains 'collections/view-all' %}nav__cta nav__cta--all{% endif %}"
                           href="{{ child_link.url }}">
                           {{ child_link.title }}
                         </a>
                         {% for grandchild_link in child_link.links %}
-                          <a class="flex w-full items-center justify-between px-4 py-2 no-underline md:px-6 {% if grandchild_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}"
+                          <a class="flex w-full items-center justify-between px-4 py-2 no-underline md:px-6 {% if grandchild_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}{% if grandchild_link.url contains 'collections/view-all' %}nav__cta nav__cta--all{% endif %}"
                             href="{{ grandchild_link.url }}">
                             {{ grandchild_link.title }}
                           </a>
@@ -198,6 +198,7 @@
                             {{ section.settings.bar_font }}
                             {{ section.settings.main_color_border }}
                             {% if child_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--ready{% endif %}
+                            {% if child_link.url contains 'collections/view-all' %}nav__cta nav__cta--all{% endif %}
                            "
                           href="{{ child_link.url }}">
                           {{ child_link.title }}
