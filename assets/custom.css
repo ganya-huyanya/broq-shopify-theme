@@ -656,3 +656,18 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 .nav__cta--all * {
   color: #ffffff !important;
 }
+
+/* Mobile Obsidian video banner: keep the CTA legible over bright video frames.
+   The outline button (transparent) disappears when the video shows a light frame,
+   so give it a translucent dark fill — stays near-invisible on dark frames,
+   always readable on light ones. Scoped to the mobile banner section only. */
+@media (max-width: 767px) {
+  #shopify-section-template--19967488688212__banner_obsidian_mobile .btn {
+    background-color: rgba(0, 0, 0, 0.75) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+  #shopify-section-template--19967488688212__banner_obsidian_mobile .btn * {
+    color: #ffffff !important;
+  }
+}
