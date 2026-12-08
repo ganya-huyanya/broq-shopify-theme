@@ -620,6 +620,9 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 .nav__cta--ready {
   background-color: #6b1717;
   color: #e5401f;
+  opacity: 1 !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
 }
 
 .header__link.nav__cta--ready:hover,
