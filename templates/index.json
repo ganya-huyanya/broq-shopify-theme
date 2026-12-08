@@ -38,7 +38,7 @@
       "settings": {
         "url": "shopify://collections/view-all",
         "image_background_desktop": "shopify://shop_images/broq-all-pieces-desktop.jpg",
-        "image_background_mobile": "shopify://shop_images/broq-all-pieces-mobile.jpg",
+        "image_background_mobile": "shopify://shop_images/broq-all-pieces-mobile-v2.webp",
         "show_image": true,
         "show_video_background_mobile": false,
         "layout_y_spacing": "image",
