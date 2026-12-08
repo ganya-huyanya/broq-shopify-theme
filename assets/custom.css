@@ -618,8 +618,8 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 /* Ready to Ship navigation CTA: dark burgundy pill highlighting the in-stock category */
 .header__link.nav__cta--ready,
 .nav__cta--ready {
-  background-color: #6b1717;
-  color: #e5401f;
+  background-color: #6b1717 !important;
+  color: #e5401f !important;
   opacity: 1 !important;
   padding-top: 10px !important;
   padding-bottom: 10px !important;
@@ -627,11 +627,11 @@ body.collection :is(.card__heading, .product-card__title, h3) + * { margin-top: 
 
 .header__link.nav__cta--ready:hover,
 .nav__cta--ready:hover {
-  opacity: 1;
-  color: #e5401f;
+  opacity: 1 !important;
+  color: #e5401f !important;
 }
 
 .nav__cta--ready span,
 .nav__cta--ready * {
-  color: #e5401f;
+  color: #e5401f !important;
 }
