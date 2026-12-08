@@ -31,7 +31,7 @@
         "buttons_allpieces"
       ],
       "custom_css": [
-        ".btn {border-width: 2px;} .flex > .btn:first-child {margin-left: 48px;}",
+        ".btn {border-width: 2px;} @media (min-width: 768px) {.flex > .btn:first-child {margin-left: 48px;}}",
         "@media (max-width: 767px) {img {object-position: 50% 5% !important;}}"
       ],
       "name": "Banner: All Pieces",
