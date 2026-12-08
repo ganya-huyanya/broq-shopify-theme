@@ -251,7 +251,7 @@
                         {% endfor %}
                       </div>
                     {% else %}
-                      <a 
+                      <a
                         class="
                           border--t-width animation-300 flex w-full items-center justify-between px-4 no-underline hover:!opacity-100 group-hover/nested:opacity-50
                           {% if section.settings.main_color_border == '!color__border-transparent' %}
@@ -261,6 +261,7 @@
                               {% endif %}
                           {{ section.settings.main_font }}
                           {{ section.settings.main_color_border }}
+                          {% if child_link.url contains 'collections/ready-to-ship' %}nav__cta nav__cta--bar nav__cta--ready{% endif %}
                         "
                         href="{{ child_link.url }}">
                         {{ child_link.title }}
