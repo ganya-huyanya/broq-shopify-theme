@@ -12,13 +12,7 @@
     "market": "world"
   },
   "parent": "index.json",
-  "sections": {
-    "banner_allpieces": {
-      "disabled": false,
-      "settings": {},
-      "blocks": {}
-    }
-  },
+  "sections": {},
   "order": [
     "banner_allpieces",
     "banner_dJaAdQ",

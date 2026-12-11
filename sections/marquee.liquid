@@ -47,10 +47,14 @@
             height: {{ block.settings.image_height }}px;
             width: {{ block.settings.image_height | times: block.settings.image.aspect_ratio }}px;
           {% endcapture %}
+            {% if block.settings.image_url != blank %}
+              <a href="{{ block.settings.image_url | escape }}" aria-label="{{ block.settings.image_link_label | escape }}" class="marquee-image-link relative block items-center" style="{{ image_size }}" data-marquee-link>
+            {% else %}
             <div
               class="relative block items-center"
               style="{{ image_size }}"
             >
+            {% endif %}
               {% render 'component__image',
                 image: block.settings.image,
                 max_width: 600, 
@@ -59,12 +63,45 @@
                 enable_lazy_load: true,
                 enable_2x: true
               %}
+            {% if block.settings.image_url != blank %}
+              </a>
+            {% else %}
             </div>
+            {% endif %}
           </li>
         {% endunless %}
     {% endcase %}
   {% endfor %}
 {% endcapture %}
+
+{% style %}
+  @media (hover: hover) and (pointer: fine) {
+    #{{ section.id }} [data-marquee-track]:has(.marquee-image-link:hover) > ul {
+      animation-play-state: paused;
+    }
+  }
+
+  #{{ section.id }} [data-marquee-track]:has(.marquee-image-link:focus-visible) > ul {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #{{ section.id }} .marquee-image-link > * {
+      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #{{ section.id }} .marquee-image-link:focus-visible > * {
+      transform: scale(1.14);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #{{ section.id }} .marquee-image-link:hover > * {
+        transform: scale(1.14);
+        transition-duration: 200ms;
+      }
+    }
+  }
+{% endstyle %}
 
 <section
   id="{{ section.id }}"
@@ -107,6 +144,7 @@
     "
   >
     <div
+      data-marquee-track
       class="relative flex gap-12 overflow-hidden"
     >
       {% comment %} Marquee content {% endcomment %}
@@ -120,11 +158,11 @@
         "
       >
         {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
       </ul>
 
       {% comment %} Cloned content {% endcomment %}
@@ -137,12 +175,12 @@
           {% endif %}
         "
       >
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
-        {{ marquee_content }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
+        {{ marquee_content | replace: "data-marquee-link", "tabindex=-1" }}
       </ul>
     </div>
 
@@ -530,6 +568,16 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:general.settings.image.label"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "Image link"
+        },
+        {
+          "type": "text",
+          "id": "image_link_label",
+          "label": "Image link label"
         },
         {
           "type": "range",

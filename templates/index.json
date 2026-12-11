@@ -239,6 +239,8 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Frame_269.png",
+            "image_url": "https://www.gq-magazin.de/mode/artikel/ukraine-unterstutzen-9-ukrainische-designer-und-modelabels",
+            "image_link_label": "Read about BROQ in GQ Germany",
             "image_height": 100
           }
         },
@@ -246,6 +248,8 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Frame_267.png",
+            "image_url": "https://www.highsnobiety.com/p/ukrainian-designers/",
+            "image_link_label": "Read about BROQ in Highsnobiety",
             "image_height": 70
           }
         },
@@ -253,6 +257,8 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Frame_268.png",
+            "image_url": "https://donttakefake.com/en/i-was-inspired-by-the-way-moss-grows-and-decay-processes-take-place-meet-the-kyiv-based-jewelry-brand-broq/",
+            "image_link_label": "Read about BROQ in DTF",
             "image_height": 100
           }
         },
@@ -260,6 +266,8 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Frame_265.png",
+            "image_url": "https://vogue.ua/article/fashion/tendencii/vulicyami-ulyublenogo-mista-modne-znimannya-52421.html",
+            "image_link_label": "Read about BROQ in Vogue UA",
             "image_height": 100
           }
         },
@@ -267,6 +275,8 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Frame_266.png",
+            "image_url": "https://officiel-online.com/uk/lmoda/sjemka/futuristic-fantasy-a-new-photo-story-lofficiel-online/",
+            "image_link_label": "Read about BROQ in L’Officiel",
             "image_height": 70
           }
         }
