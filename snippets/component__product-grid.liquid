@@ -110,7 +110,9 @@
     {% endif %}
 
     {% comment %} Black Friday: "SALE" badge on every discounted product {% endcomment %}
-    {% if product.compare_at_price > product.price %}
+    {% if product.compare_at_price > product.price and product.tags contains 'ready-stock' %}
+      {% comment %} Ready to Ship: strikethrough price only, no SALE badge {% endcomment %}
+    {% elsif product.compare_at_price > product.price %}
       {% if product.compare_at_price > product.price %}
         {% render 'component__badge',
           background: badge_background,
