@@ -2219,13 +2219,14 @@
       {
         "type": "text",
         "id": "bq_font_text",
-        "label": "ABC Areal (text font) file link"
+        "label": "Text font (ABC Areal) file name",
+        "info": "A variable .woff2 file uploaded to Content > Files, for example ABCArealVariable.woff2."
       },
       {
         "type": "text",
         "id": "bq_font_title",
-        "label": "Campaign title font file link",
-        "info": "Used for the large title on the home page."
+        "label": "Campaign title font file name",
+        "info": "A .woff2 file in Content > Files, used for the large title on the home page."
       },
       {
         "type": "header",

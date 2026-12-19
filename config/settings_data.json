@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "bq_font_text": "ABCArealVariable.woff2",
     "color_background_body": "#ffffff",
     "color_foreground_body": "#000000",
     "color_foreground_body_alt": "#ffffff",
