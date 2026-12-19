@@ -7,7 +7,10 @@
   script__product and main.js, as in product__main. Those rely on:
   - .js-product, .options-{section.id}: swapped by the Section Rendering API
   - x-ref="formContainer" around the gallery and the one product form
-  - .js-slider with [data-slide] children, and .js-{media id} on each slide
+
+  main.js would scroll the gallery to the variant's photo on every change, even
+  between sizes that share one photo. It looks for .js-{media id}, which is left
+  out on purpose; the gallery watches the photo id itself instead.
 {% endcomment %}
 {%- capture script_product -%}
   {%- render 'script__product', gallery_style: 'slider', enable_default_selling_plan_widget: false, enable_default_variant: true -%}
@@ -66,6 +69,7 @@
       <div
         class="bq-gal"
         x-data="bqGallery([{% for media in product.media limit: gallery_count %}'{{ media.preview_image | image_url: width: 300 }}'{% unless forloop.last %},{% endunless %}{% endfor %}])"
+        x-init="$watch('current_variant_featured_media_id', (id) => show(id))"
         @keydown.left.prevent="go(-1)"
         @keydown.right.prevent="go(1)"
       >
@@ -77,7 +81,7 @@
         </div>
 
         <div
-          class="bq-gal__track js-slider"
+          class="bq-gal__track"
           x-ref="track"
           tabindex="0"
           role="group"
@@ -86,8 +90,8 @@
         >
           {% for media in product.media %}
             <div
-              class="bq-gal__slide js-{{ media.id }}{% if forloop.index > gallery_count %} bq-gal__slide--phone{% endif %}"
-              data-slide="{{ forloop.index0 }}"
+              class="bq-gal__slide{% if forloop.index > gallery_count %} bq-gal__slide--phone{% endif %}"
+              data-media="{{ media.id }}"
             >
               {% case media.media_type %}
                 {% when 'image' %}

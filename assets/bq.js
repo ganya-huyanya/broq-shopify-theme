@@ -123,6 +123,11 @@
         const next = (this.i + direction + slides.length) % slides.length;
         this.$refs.track.scrollTo({ left: slides[next].offsetLeft, behavior: 'smooth' });
       },
+      // Scroll to a photo by media id; photos stacked below on desktop are skipped.
+      show(id) {
+        const slide = this.slides().find((el) => el.dataset.media === String(id));
+        if (slide) this.$refs.track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+      },
       side(direction) {
         return this.thumbs[(this.i + direction + this.n) % this.n] || this.thumbs[0];
       }
