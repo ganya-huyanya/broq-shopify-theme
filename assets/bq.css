@@ -30,11 +30,12 @@ body.index #root { display: flex; flex-direction: column; padding-top: 0; }
 body.index #root > * { width: 100%; min-width: 0; }
 
 /*
-  The base theme sets colour and size on every element ("body *") and line
-  height on every p and span, so nothing inherits. This restores inheritance
+  The base theme sets colour and size on every element ("body *") and all
+  other text styles on every p, span and label, so nothing inherits. This restores inheritance
   inside the redesign, at the same specificity, so any class still wins.
 */
 body :where(.bq-nav, .bq-hero, .bq-rail, .bq-about, .bq-duo, .bq-shop, .bq-rec, .bq-foot, .bq-pdp) :where(*) { color: inherit; font-size: inherit; line-height: inherit; }
+body :where(.bq-nav, .bq-hero, .bq-rail, .bq-about, .bq-duo, .bq-shop, .bq-rec, .bq-foot, .bq-pdp) :where(p, span, label, figure) { font-family: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; }
 
 [class^='bq-'] button,
 button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
@@ -65,7 +66,7 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 .bq-nav__here,
 .bq-nav__menu-panels { display: grid; grid-template-columns: 103fr 107.6fr 210fr; gap: 2px; }
 .bq-nav__panels { position: absolute; z-index: 2; top: 18px; left: 0; width: max(49.3%, 425px); }
-.bq-nav__panel { min-height: 52.4px; padding: 1px 3.4px 3.4px; background: #fff; color: #000; font-weight: 400; }
+.bq-nav .bq-nav__panel { min-height: 52.4px; padding: 1px 3.4px 3.4px; background: #fff; color: #000; font-weight: 400; }
 .bq-nav__panel--named { display: flex; gap: 3px; white-space: nowrap; }
 .bq-nav__panel li { display: block; margin: 0; }
 .bq-nav__panel li a { display: block; }
@@ -256,7 +257,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
 .bq-foot__news-text--short, .bq-foot__consent--top { display: none; }
 .bq-foot__form { margin: 17px 0 0; }
 .bq-foot__row { display: flex; gap: 3px; max-width: 688px; }
-.bq-foot__row input { flex: 473 1 0; min-width: 0; height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: #e3e3e3; color: #000; font: 400 13px/16px var(--bq-font); box-shadow: none; }
+.bq-foot .bq-foot__row input { flex: 473 1 0; min-width: 0; min-height: 0; height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: #e3e3e3; color: #000; font: 400 13px/16px var(--bq-font); box-shadow: none; }
 .bq-foot__row input::placeholder { color: rgba(0, 0, 0, .6); opacity: 1; }
 .bq-foot .bq-foot__row button { flex: 212 1 0; height: 38px; padding: 0 8px; background: #000; color: #fff; font-size: 13px; text-align: center; white-space: nowrap; }
 .bq-foot__message { margin-top: 10px; color: #000; }
@@ -282,7 +283,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-foot__news-text--short, .bq-foot__consent--top { display: block; }
   .bq-foot__form { margin-top: 16px; }
   .bq-foot__row { gap: 2px; }
-  .bq-foot__row input { flex-grow: 267; height: 34px; padding: 0 9px; font-size: 16px; }
+  .bq-foot .bq-foot__row input { flex-grow: 267; height: 34px; padding: 0 9px; font-size: 16px; }
   .bq-foot__row input::placeholder { font-size: 12px; }
   .bq-foot .bq-foot__row button { flex-grow: 100; height: 34px; font-size: 12px; }
   .bq-foot__consent--top { margin-top: 12px !important; font-size: 11px !important; line-height: 14px !important; }
