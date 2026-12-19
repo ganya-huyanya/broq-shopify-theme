@@ -34,27 +34,25 @@
   endif
 -%}
 
-{%- capture group_1 -%}
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'shop_link' and block.settings.group == '1' and block.settings.link != blank -%}
-      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
-    {%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-{%- capture group_2 -%}
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'shop_link' and block.settings.group == '2' and block.settings.link != blank -%}
-      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
-    {%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-{%- capture group_3 -%}
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'shop_link' and block.settings.group == '3' and block.settings.link != blank -%}
-      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
-    {%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
+{%- comment -%} Links of each panel column. Collections with no products in this market are left out. {%- endcomment -%}
+{%- assign groups = '1,2,3' | split: ',' -%}
+{%- for group in groups -%}
+  {%- capture links -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'shop_link' and block.settings.group == group and block.settings.link != blank -%}
+        {%- assign handle = block.settings.link | split: '/collections/' | last | split: '?' | first | split: '/' | first -%}
+        {%- unless collections[handle].products_count == 0 -%}
+          <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- case group -%}
+    {%- when '1' -%}{%- assign group_1 = links -%}
+    {%- when '2' -%}{%- assign group_2 = links -%}
+    {%- when '3' -%}{%- assign group_3 = links -%}
+  {%- endcase -%}
+{%- endfor -%}
 
 {%- capture panels -%}
   <ul class="bq-nav__panel">{{ group_1 }}</ul>

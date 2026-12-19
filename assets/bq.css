@@ -95,8 +95,8 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
   /* The bar is 16px high; this makes the links easier to tap. */
   .bq-nav__bar--small > *, .bq-nav__menu-pages > *, .bq-nav__back { position: relative; }
   .bq-nav__bar--small > *::after, .bq-nav__menu-pages > *::after { content: ''; position: absolute; inset: -12px -10px; }
-  .bq-nav__here { top: 19px; left: 4px; width: auto; display: block; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .bq-nav__back { position: absolute; top: 19px; left: 4px; width: auto; padding: 0 3.3px; background: none; }
+  .bq-nav__here { top: 19px; left: 4px; width: auto; display: block; padding-right: 3.4px; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+  .bq-nav__back { position: absolute; top: 19px; left: 4px; width: auto; padding: 0 3.3px; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
   .bq-nav__back::after { content: ''; position: absolute; inset: -2px -20px -14px -4px; }
 
   .bq-nav__menu { position: absolute; top: 43.5px; left: 4px; right: 4px; color: #000; }
