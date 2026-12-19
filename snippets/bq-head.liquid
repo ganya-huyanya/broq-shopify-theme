@@ -27,7 +27,17 @@
 {%- if text_font != blank or title_font != blank -%}
   <style>
     {%- if text_font != blank -%}
-      @font-face { font-family: 'ABC Areal'; src: url('{{ text_font }}') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+      {%- if request.locale.iso_code == 'uk' -%}
+        {%- comment -%}
+          Cyrillic falls back to Arial, which has no medium weight. Offering only
+          regular and bold here keeps Latin words and digits as light as the
+          Cyrillic text around them.
+        {%- endcomment -%}
+        @font-face { font-family: 'ABC Areal'; src: url('{{ text_font }}') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'ABC Areal'; src: url('{{ text_font }}') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+      {%- else -%}
+        @font-face { font-family: 'ABC Areal'; src: url('{{ text_font }}') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+      {%- endif -%}
     {%- endif -%}
     {%- if title_font != blank -%}
       @font-face { font-family: 'BROQ Title'; src: url('{{ title_font }}') format('woff2'); font-display: swap; }
