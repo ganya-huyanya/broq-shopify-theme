@@ -28,6 +28,8 @@ body { font-family: var(--bq-font); }
 #root { padding-top: var(--bq-top); }
 body.index #root { display: flex; flex-direction: column; padding-top: 0; }
 body.index #root > * { width: 100%; min-width: 0; }
+/* Product grids start at the very top too, with the menu over the photos. */
+#root:has(> .shopify-section:first-child .bq-shop) { padding-top: 0; }
 
 /*
   The base theme sets colour and size on every element ("body *") and all
@@ -71,7 +73,7 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 .bq-nav__panel li { display: block; margin: 0; }
 .bq-nav__panel li a { display: block; }
 
-.bq-nav__here { position: absolute; top: 17px; left: var(--bq-left); width: max(24.6vw, 425px); height: 16px; margin: 0; background: rgba(242, 242, 242, .1); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); color: var(--bq-muted); font-weight: 400; white-space: nowrap; pointer-events: none; }
+.bq-nav__here { position: absolute; top: 17px; left: var(--bq-left); width: max(24.6vw, 425px); height: 16px; margin: 0; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); color: var(--bq-muted); font-weight: 400; white-space: nowrap; pointer-events: none; }
 .bq-nav__here span { padding-left: 3.4px; }
 .bq-nav__here--1 span { grid-column: 1; }
 .bq-nav__here--2 span { grid-column: 2; }
