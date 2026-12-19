@@ -373,7 +373,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   /* No z-index here: it would trap the size guide under the header. */
   .bq-pdp__side { position: relative; min-width: 0; }
   .bq-pdp__side--left { grid-area: 1 / 1; }
-  .bq-pdp__side--right { grid-area: 1 / 3; padding-right: 4px; }
+  .bq-pdp__side--right { grid-area: 1 / 3; }
   /* Name and price start on one line, a third of the way down, or higher in
      short windows. Panels taller than the window scroll on their own. */
   .bq-pdp__sticky { position: sticky; top: var(--bq-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--bq-top)); padding-top: max(0px, min(32.8vh, 100vh - 440px) - var(--bq-top)); overflow-y: auto; scrollbar-width: none; }
@@ -390,9 +390,10 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-gal__side { position: absolute; top: 0; bottom: 0; width: 25vw; overflow: hidden; background: var(--bq-tile); }
   .bq-gal__side--left { right: calc(100% + 4px); }
   .bq-gal__side--right { left: calc(100% + 4px); }
-  .bq-gal__side img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; object-fit: cover; filter: blur(26px); mix-blend-mode: multiply; }
-  .bq-gal__side--left img { right: 0; }
-  .bq-gal__side--right img { left: 0; }
+  /* Larger than the column, because a blurred image fades out at its own edges. */
+  .bq-gal__side img { position: absolute; top: -60px; width: 200%; max-width: none; height: calc(100% + 120px); object-fit: cover; filter: blur(26px); mix-blend-mode: multiply; }
+  .bq-gal__side--left img { right: -60px; }
+  .bq-gal__side--right img { left: -60px; }
   .bq-pdp__photo { margin-top: 4px; }
   /* Photos continue below: end the first one early enough that the top of the
      next shows in the first screen. 43vw (about 1.15:1) is the flattest crop
