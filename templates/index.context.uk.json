@@ -12,13 +12,5 @@
     "market": "uk"
   },
   "parent": "index.json",
-  "sections": {},
-  "order": [
-    "bq_hero",
-    "bq_rail",
-    "bq_about",
-    "bq_duo",
-    "17374884328bbe0cd8",
-    "17791715867b32cd61"
-  ]
+  "sections": {}
 }

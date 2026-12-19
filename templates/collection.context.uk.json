@@ -3,9 +3,5 @@
     "market": "uk"
   },
   "parent": "collection.json",
-  "sections": {},
-  "order": [
-    "grid",
-    "about"
-  ]
+  "sections": {}
 }
