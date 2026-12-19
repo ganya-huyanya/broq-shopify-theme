@@ -395,7 +395,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   /* Photos continue below: end the first one early enough that the top of the
      next shows in the first screen. 43vw (about 1.15:1) is the flattest crop
      that keeps the pieces whole, so very short windows show less of the next. */
-  .bq-gal--peek .bq-gal__track { max-height: max(43vw, 100vh - var(--bq-top) - clamp(80px, 12vh, 140px)); }
+  .bq-gal--peek .bq-gal__track { max-height: max(43vw, 100vh - var(--bq-top) - clamp(44px, 6vh, 72px)); }
   .bq-pdp .bq-gal--peek .bq-gal__arrow { top: calc(max(0px, min(32.8vh, 100vh - 440px) - var(--bq-top)) - 2px); }
   .bq-pdp__photo > img { display: block; width: 100%; height: auto; }
 }
