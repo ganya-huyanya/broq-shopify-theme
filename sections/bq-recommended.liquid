@@ -8,12 +8,17 @@
   class="bq-rec"
   {% unless recommendations.performed? %}
     x-data
+    data-name="{{ product.title | strip | downcase | escape }}"
     x-init="
       fetch('{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=10')
         .then((r) => r.ok ? r.text() : '')
         .then((html) => {
           const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('.bq-rec__inner');
-          if (fresh) $el.replaceChildren(fresh);
+          if (!fresh) return;
+          const cards = [...fresh.querySelectorAll('.bq-card')];
+          const others = cards.filter((card) => card.dataset.name !== $el.dataset.name);
+          cards.forEach((card) => { if (others.indexOf(card) < 0 || others.indexOf(card) >= {{ section.settings.limit }}) card.remove(); });
+          if (others.length) $el.replaceChildren(fresh);
         })
         .catch(() => {});
     "
@@ -23,13 +28,15 @@
     <div class="bq-rec__inner">
       <h2 class="bq-rec__title">{{ 'labels.recommended' | t }}</h2>
       <div class="bq-rec__row">
-        {% comment %} Some pieces exist twice, as in stock and made to order. Show each name once. {% endcomment %}
+        {% comment %} Some pieces exist twice, as in stock and made to order. Show each name
+           once; one extra is rendered because the script above drops the current product's twin. {% endcomment %}
         {%- assign shown = 0 -%}
         {%- assign seen = '|' -%}
+        {%- assign most = section.settings.limit | plus: 1 -%}
         {% for product in recommendations.products %}
           {%- assign name = product.title | strip | downcase | append: '|' -%}
           {%- assign needle = '|' | append: name -%}
-          {% if seen contains needle or shown >= section.settings.limit %}{% continue %}{% endif %}
+          {% if seen contains needle or shown >= most %}{% continue %}{% endif %}
           {%- assign seen = seen | append: name -%}
           {%- assign shown = shown | plus: 1 -%}
           {% render 'bq-card', product: product, sizes: '(max-width: 767px) 72vw, 25vw' %}

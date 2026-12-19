@@ -22,7 +22,7 @@
     assign on_sale = true
   endif
 -%}
-<article class="bq-card">
+<article class="bq-card" data-name="{{ product.title | strip | downcase | escape }}">
   <a class="bq-card__link" href="{{ product.url }}">
     <div class="bq-card__media">
       {% if image %}
