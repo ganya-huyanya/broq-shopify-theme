@@ -390,7 +390,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-gal__side { position: absolute; top: 0; bottom: 0; width: 25vw; overflow: hidden; background: var(--bq-tile); }
   .bq-gal__side--left { right: calc(100% + 4px); }
   .bq-gal__side--right { left: calc(100% + 4px); }
-  /* Larger than the column, because a blurred image fades out at its own edges. */
+  /* 60px larger on each side, because a blurred image fades out at its own edges. */
   .bq-gal__side img { position: absolute; top: -60px; width: 200%; max-width: none; height: calc(100% + 120px); object-fit: cover; filter: blur(26px); mix-blend-mode: multiply; }
   .bq-gal__side--left img { right: -60px; }
   .bq-gal__side--right img { left: -60px; }
