@@ -67,7 +67,7 @@
     {% comment %} Gallery {% endcomment %}
     <div class="bq-pdp__gallery">
       <div
-        class="bq-gal"
+        class="bq-gal{% if stacked > 0 %} bq-gal--peek{% endif %}"
         x-data="bqGallery([{% for media in product.media limit: gallery_count %}'{{ media.preview_image | image_url: width: 300 }}'{% unless forloop.last %},{% endunless %}{% endfor %}])"
         x-init="$watch('current_variant_featured_media_id', (id) => show(id))"
         @keydown.left.prevent="go(-1)"

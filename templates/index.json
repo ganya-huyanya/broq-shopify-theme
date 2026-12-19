@@ -20,9 +20,10 @@
         "link_label": "",
         "show_pill": true,
         "pill_text": "",
-        "title_y": 9,
-        "title_y_phone": 6,
-        "title_image": "shopify://shop_images/broq-i-love-myself.svg"
+        "title_y": 54,
+        "title_y_phone": 46,
+        "title_image": "shopify://shop_images/broq-i-love-myself.svg",
+        "title_shadow": true
       }
     },
     "bq_rail": {

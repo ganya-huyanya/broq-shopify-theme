@@ -120,7 +120,9 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 .bq-hero__lettering { margin: 0; font-size: 0; }
 /* The lettering's tails hang below its baseline by about a third of its height;
    the offset puts the link on the same baseline as the letters. */
-.bq-hero__lettering img { width: 43.35vw; height: auto; vertical-align: -2.7vw; }
+.bq-hero__lettering img { display: inline-block; width: 43.35vw; height: auto; vertical-align: -2.7vw; }
+/* Keeps white letters readable where they cross a light part of the photo. */
+.bq-hero__text--shadow { filter: drop-shadow(0 0 .3vw rgba(38, 26, 14, .5)) drop-shadow(0 0 1.5vw rgba(38, 26, 14, .6)); }
 .bq-hero__link { font-size: clamp(15px, 1.27vw, 28px); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .bq-hero__link:hover { text-decoration: underline; text-underline-offset: .15em; opacity: 1; }
 
@@ -135,6 +137,7 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
   .bq-hero__text { top: var(--bq-title-y-phone, 46%); left: 14px; right: 14px; flex-direction: column; align-items: flex-start; gap: 2px; transform: none; }
   .bq-hero__title { font-size: 13vw; }
   .bq-hero__lettering img { width: calc(100vw - 28px); vertical-align: top; }
+  .bq-hero__text--shadow { filter: drop-shadow(0 0 2px rgba(38, 26, 14, .5)) drop-shadow(0 0 9px rgba(38, 26, 14, .6)); }
   .bq-hero__link { font-size: 13px; }
   .bq-pill { bottom: 17px; left: 13px; right: 13px; width: auto; height: 21px; font-size: 10px; line-height: 21px; }
 }
@@ -388,6 +391,11 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-gal__side--left img { right: 0; }
   .bq-gal__side--right img { left: 0; }
   .bq-pdp__photo { margin-top: 4px; }
+  /* Photos continue below: end the first one early enough that the top of the
+     next shows in the first screen. 43vw (about 1.15:1) is the flattest crop
+     that keeps the pieces whole, so very short windows show less of the next. */
+  .bq-gal--peek .bq-gal__track { max-height: max(43vw, 100vh - var(--bq-top) - clamp(80px, 12vh, 140px)); }
+  .bq-pdp .bq-gal--peek .bq-gal__arrow { top: calc(max(0px, min(32.8vh, 100vh - 440px) - var(--bq-top)) - 2px); }
   .bq-pdp__photo > img { display: block; width: 100%; height: auto; }
 }
 @media (min-width: 768px) and (max-width: 1099px) {

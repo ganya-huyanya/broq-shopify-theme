@@ -31,7 +31,7 @@
     {% endif %}
   </div>
 
-  <div class="bq-hero__text">
+  <div class="bq-hero__text{% if s.title_shadow %} bq-hero__text--shadow{% endif %}">
     {% if s.title_image != blank %}
       <h1 class="bq-hero__lettering">
         {{ s.title_image | image_url: width: 1600 | image_tag: alt: s.title, sizes: '(max-width: 767px) 92vw, 45vw', loading: 'eager' }}
@@ -71,6 +71,7 @@
     { "type": "image_picker", "id": "title_image", "label": "Title lettering", "info": "Optional SVG or PNG shown instead of the title text." },
     { "type": "range", "id": "title_y", "label": "Title height, desktop", "info": "0 is the top of the photo. Place the title where the photo is dark and calm.", "min": 5, "max": 90, "step": 1, "unit": "%", "default": 54 },
     { "type": "range", "id": "title_y_phone", "label": "Title height, phone", "min": 5, "max": 90, "step": 1, "unit": "%", "default": 46 },
+    { "type": "checkbox", "id": "title_shadow", "label": "Soft shadow behind the title", "info": "Helps where white letters cross a light part of the photo.", "default": true },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "text", "id": "link_label", "label": "Link text", "info": "Leave empty for the translated \"Explore collection\"." },
     { "type": "header", "content": "Moving text" },
