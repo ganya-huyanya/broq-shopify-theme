@@ -12,14 +12,16 @@
     "bq_hero": {
       "type": "bq-hero",
       "settings": {
-        "image": "shopify://shop_images/broq-all-pieces-desktop.jpg",
-        "image_mobile": "shopify://shop_images/broq-all-pieces-mobile-v2.webp",
+        "image": "shopify://shop_images/broq-obsidian-hero-desktop.jpg",
+        "image_mobile": "shopify://shop_images/broq-obsidian-hero-phone.jpg",
         "dark": true,
         "title": "I Love Myself",
-        "link": "shopify://collections/new-in",
+        "link": "shopify://collections/obsidian",
         "link_label": "",
         "show_pill": true,
-        "pill_text": ""
+        "pill_text": "",
+        "title_y": 9,
+        "title_y_phone": 6
       }
     },
     "bq_rail": {
@@ -70,8 +72,8 @@
         "photo_1": {
           "type": "photo",
           "settings": {
-            "product": "infante-neo-ear-cuff",
-            "image": "shopify://shop_images/P1140138-min.jpg",
+            "product": "infante-ring-obsidian",
+            "image": "shopify://shop_images/broq-infante-ring-obsidian-home.jpg",
             "title": "",
             "note": "new item",
             "color": "#ffffff",
@@ -81,11 +83,12 @@
         "photo_2": {
           "type": "photo",
           "settings": {
-            "product": "bq_11",
+            "product": "pirate-earring-w-co-dangle-obsidian",
             "title": "",
             "note": "made to order",
             "color": "#4dff5c",
-            "dark": true
+            "dark": true,
+            "image": "shopify://shop_images/broq-pirate-earring-obsidian-home.jpg"
           }
         }
       },

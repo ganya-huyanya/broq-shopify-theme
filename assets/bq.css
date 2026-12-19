@@ -112,8 +112,10 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 
 .bq-hero { position: relative; aspect-ratio: 1729 / 1195; overflow: hidden; background: #222; color: #fff; font-family: var(--bq-font); }
 .bq-hero__media, .bq-hero__media :is(picture, img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Anchored at the title's height, so cropping never moves the photo under the title. */
+.bq-hero__media :is(img, video) { object-position: 50% var(--bq-title-y, 50%); }
 .bq-hero__media { position: absolute; inset: 0; }
-.bq-hero__text { position: absolute; top: 54.4%; right: .5vw; display: flex; align-items: baseline; gap: .6vw; transform: translateY(-50%); }
+.bq-hero__text { position: absolute; top: var(--bq-title-y, 54%); right: .5vw; display: flex; align-items: baseline; gap: .6vw; transform: translateY(-50%); }
 .bq-hero__title { margin: 0; color: inherit; font: 500 5.8vw/1 'BROQ Title', var(--bq-font); letter-spacing: .02em; text-transform: none; white-space: nowrap; }
 .bq-hero__lettering { margin: 0; font-size: 0; }
 .bq-hero__lettering img { width: 45vw; height: auto; }
@@ -127,7 +129,8 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 
 @media (max-width: 767px) {
   .bq-hero { aspect-ratio: auto; height: min(186vw, 92svh); }
-  .bq-hero__text { top: 46%; left: 14px; right: 14px; flex-direction: column; align-items: flex-start; gap: 2px; transform: none; }
+  .bq-hero__media :is(img, video) { object-position: 50% var(--bq-title-y-phone, 50%); }
+  .bq-hero__text { top: var(--bq-title-y-phone, 46%); left: 14px; right: 14px; flex-direction: column; align-items: flex-start; gap: 2px; transform: none; }
   .bq-hero__title { font-size: 13vw; }
   .bq-hero__lettering img { width: 92vw; }
   .bq-hero__link { font-size: 13px; }
