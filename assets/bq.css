@@ -232,6 +232,8 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-duo__item--first .bq-duo__caption { left: 13px; }
   .bq-duo__caption small { font-size: 12px; }
   .bq-duo__item--first small { display: block; margin-left: 0; }
+  /* Long names wrap downwards, so the caption never climbs over the piece above it. */
+  .bq-duo__item--second .bq-duo__caption { top: 45%; transform: none; }
 }
 
 /* ---------- Footer ---------- */
