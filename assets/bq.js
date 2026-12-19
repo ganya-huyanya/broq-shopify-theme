@@ -101,10 +101,10 @@
 
   // Product gallery: one endless strip of photos. On desktop the strip runs on
   // under the blurred side columns, so the next photo slides out from the blur.
-  // Two copies at each end hide the seam: after landing on a copy, the strip
-  // jumps to the real photo, which looks the same.
+  // Copies at each end hide the seam: after landing on a copy, the strip jumps to
+  // the real photo, which looks the same. Three leave room for very fast clicks.
   window.bqGallery = function () {
-    const COPIES = 2;
+    const COPIES = 3;
     const DURATION = 650;
     const wrap = (k, n) => ((k % n) + n) % n;
     let track, width, frame = 0, timer = 0, target = null, touching = false;
@@ -154,8 +154,10 @@
         if (!slides.length) return;
         this.n = slides.length;
         this.i = Math.min(this.i, this.n - 1);
-        track.prepend(...[-2, -1].map((k) => copy(slides[wrap(k, this.n)])));
-        track.append(...[0, 1].map((k) => copy(slides[wrap(k, this.n)])));
+        const copies = (from) =>
+          Array.from({ length: COPIES }, (_, k) => copy(slides[wrap(from + k, this.n)]));
+        track.prepend(...copies(-COPIES));
+        track.append(...copies(0));
         track.style.overflowX = this.n > 1 ? '' : 'hidden';
         place(this.i);
       },
