@@ -11,68 +11,113 @@
   "type": "header",
   "name": "t:sections.header_group.name",
   "sections": {
-    "theme_announcement": {
-      "type": "theme__announcement",
+    "bq_header": {
+      "type": "bq-header",
       "blocks": {
-        "announcement_VkAdmQ": {
-          "type": "announcement",
+        "all": {
+          "type": "shop_link",
           "settings": {
-            "content": "<p>Free worldwide shipping</p>"
+            "label": "All",
+            "link": "shopify://collections/view-all",
+            "group": "1"
           }
         },
-        "announcement_GNWRKp": {
-          "type": "announcement",
-          "disabled": true,
+        "ready": {
+          "type": "shop_link",
           "settings": {
-            "content": "<p>Make announcements or share a promotion.</p>"
+            "label": "Ready to ship",
+            "link": "shopify://collections/ready-to-ship",
+            "group": "1"
+          }
+        },
+        "sale": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Sale",
+            "link": "shopify://collections/archive-sale",
+            "group": "1"
+          }
+        },
+        "ear": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Ear",
+            "link": "shopify://collections/ears",
+            "group": "2"
+          }
+        },
+        "neck": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Neck",
+            "link": "shopify://collections/necklacces-pendants",
+            "group": "2"
+          }
+        },
+        "finger": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Finger",
+            "link": "shopify://collections/rings",
+            "group": "2"
+          }
+        },
+        "obsidian": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Obsidian",
+            "link": "shopify://collections/obsidian",
+            "group": "3"
+          }
+        },
+        "signatures": {
+          "type": "shop_link",
+          "settings": {
+            "label": "Signatures",
+            "link": "shopify://collections/signatures",
+            "group": "3"
+          }
+        },
+        "love": {
+          "type": "shop_link",
+          "settings": {
+            "label": "What Is Love?",
+            "link": "shopify://collections/do-you-love",
+            "group": "3"
+          }
+        },
+        "custom": {
+          "type": "page_link",
+          "settings": {
+            "label": "Custom orders",
+            "link": ""
+          }
+        },
+        "about": {
+          "type": "page_link",
+          "settings": {
+            "label": "About",
+            "link": "shopify://pages/about-us"
           }
         }
       },
       "block_order": [
-        "announcement_VkAdmQ",
-        "announcement_GNWRKp"
+        "all",
+        "ready",
+        "sale",
+        "ear",
+        "neck",
+        "finger",
+        "obsidian",
+        "signatures",
+        "love",
+        "custom",
+        "about"
       ],
-      "custom_css": [],
-      "settings": {
-        "announcement_delay": 0,
-        "color_scheme": "color__bg-body color__text",
-        "layout_alignment": "center",
-        "enable_margin": true,
-        "visibility": "",
-        "show_account_link": false,
-        "show_localization": false
-      }
-    },
-    "theme_header": {
-      "type": "theme__header",
-      "custom_css": [],
-      "settings": {
-        "logo_default": "shopify://shop_images/IMG_0093.png",
-        "logo_overlay": "shopify://shop_images/IMG_0093.png",
-        "logo_desktop_height": 28,
-        "logo_mobile_height": 32,
-        "bar_layout_desktop": "center",
-        "bar_default_color_scheme": "color__bg-body color__text",
-        "bar_overlay_color_scheme": "bg-transparent color__light",
-        "bar_default_color_border": "!color__border-transparent",
-        "bar_overlay_color_border": "!color__border-transparent",
-        "bar_button_cart_type": "text",
-        "bar_button_search_type": "none",
-        "bar_button_login_type": "none",
-        "bar_button_menu_type": "text",
-        "bar_capitilization": "",
-        "bar_font": "type__heading",
-        "bar_link_as_button": true,
-        "show_localization": true,
-        "enable_margin": false,
-        "dropdown_color_scheme": "color__bg-body !color__text",
-        "dropdown_color_border": "!color__border-transparent",
-        "visibility": ""
-      }
+      "settings": {}
     }
   },
   "order": [
-    "theme_announcement",
-    "theme_header"
+    "bq_header"
   ]
 }

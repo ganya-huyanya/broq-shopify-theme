@@ -1,1 +1,7 @@
-{"parent":"collection.json","context":{"market":"ukraine"},"sections":{"grid":{"settings":{"enable_color_fade":false},"blocks":{}}}}
+{
+  "parent": "collection.json",
+  "context": {
+    "market": "ukraine"
+  },
+  "sections": {}
+}

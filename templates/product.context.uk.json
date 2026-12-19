@@ -1,1 +1,7 @@
-{"context":{"market":"uk"},"parent":"product.json","sections":{"1649436645dda33170":{"settings":{"color_scheme":"color__bg-body"},"blocks":{}}}}
+{
+  "context": {
+    "market": "uk"
+  },
+  "parent": "product.json",
+  "sections": {}
+}

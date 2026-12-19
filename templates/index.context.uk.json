@@ -12,62 +12,13 @@
     "market": "uk"
   },
   "parent": "index.json",
-  "sections": {
-    "banner_allpieces": {
-      "disabled": false,
-      "settings": {},
-      "blocks": {}
-    },
-    "banner_EDtP3B": {
-      "disabled": true,
-      "settings": {},
-      "blocks": {}
-    },
-    "text_H89eWg": {
-      "settings": {
-        "spacing_top": 0
-      },
-      "blocks": {}
-    },
-    "banner_dJaAdQ": {
-      "settings": {},
-      "blocks": {
-        "buttons_GDJRHr": {
-          "settings": {
-            "button_label": "OBSIDIAN DROP",
-            "color_button": "btn btn--outline-alt"
-          }
-        }
-      }
-    },
-    "banner_obsidian_mobile": {
-      "settings": {},
-      "blocks": {
-        "buttons_GDJRHr": {
-          "settings": {
-            "button_label": "OBSIDIAN DROP",
-            "color_button": "btn btn--outline-alt",
-            "secondary_button_url": "shopify://collections/obsidian"
-          }
-        }
-      }
-    }
-  },
+  "sections": {},
   "order": [
-    "banner_allpieces",
-    "banner_EDtP3B",
-    "banner_obsidian_mobile",
-    "banner_dJaAdQ",
-    "product_grid_ywfYzh",
-    "text_H89eWg",
-    "marquee_cjQ839",
-    "logo_list_dUiA6d",
-    "navigation_slider_g3FF3z",
-    "banner_mfQVbc",
-    "17791715867b32cd61",
+    "bq_hero",
+    "bq_rail",
+    "bq_about",
+    "bq_duo",
     "17374884328bbe0cd8",
-    "tabs_6tLgFB",
-    "text_9F4Ch8",
-    "banner_rNh7AG"
+    "17791715867b32cd61"
   ]
 }
