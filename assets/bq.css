@@ -29,6 +29,13 @@ body { font-family: var(--bq-font); }
 body.index #root { display: flex; flex-direction: column; padding-top: 0; }
 body.index #root > * { width: 100%; min-width: 0; }
 
+/*
+  The base theme sets colour and size on every element ("body *") and line
+  height on every p and span, so nothing inherits. This restores inheritance
+  inside the redesign, at the same specificity, so any class still wins.
+*/
+body :where(.bq-nav, .bq-hero, .bq-rail, .bq-about, .bq-duo, .bq-shop, .bq-rec, .bq-foot, .bq-pdp) :where(*) { color: inherit; font-size: inherit; line-height: inherit; }
+
 [class^='bq-'] button,
 button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
 .bq-nav a, .bq-hero a, .bq-rail a, .bq-duo a, .bq-card a { color: inherit; text-decoration: none; }
