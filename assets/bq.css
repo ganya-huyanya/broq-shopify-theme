@@ -118,7 +118,9 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 .bq-hero__text { position: absolute; top: var(--bq-title-y, 54%); right: .5vw; display: flex; align-items: baseline; gap: .6vw; transform: translateY(-50%); }
 .bq-hero__title { margin: 0; color: inherit; font: 500 5.8vw/1 'BROQ Title', var(--bq-font); letter-spacing: .02em; text-transform: none; white-space: nowrap; }
 .bq-hero__lettering { margin: 0; font-size: 0; }
-.bq-hero__lettering img { width: 45vw; height: auto; }
+/* The lettering's tails hang below its baseline by about a third of its height;
+   the offset puts the link on the same baseline as the letters. */
+.bq-hero__lettering img { width: 43.35vw; height: auto; vertical-align: -2.7vw; }
 .bq-hero__link { font-size: clamp(15px, 1.27vw, 28px); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .bq-hero__link:hover { text-decoration: underline; text-underline-offset: .15em; opacity: 1; }
 
@@ -132,7 +134,7 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
   .bq-hero__media :is(img, video) { object-position: 50% var(--bq-title-y-phone, 50%); }
   .bq-hero__text { top: var(--bq-title-y-phone, 46%); left: 14px; right: 14px; flex-direction: column; align-items: flex-start; gap: 2px; transform: none; }
   .bq-hero__title { font-size: 13vw; }
-  .bq-hero__lettering img { width: 92vw; }
+  .bq-hero__lettering img { width: calc(100vw - 28px); vertical-align: top; }
   .bq-hero__link { font-size: 13px; }
   .bq-pill { bottom: 17px; left: 13px; right: 13px; width: auto; height: 21px; font-size: 10px; line-height: 21px; }
 }
