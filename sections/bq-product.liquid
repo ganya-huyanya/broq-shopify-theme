@@ -68,18 +68,11 @@
     <div class="bq-pdp__gallery">
       <div
         class="bq-gal{% if stacked > 0 %} bq-gal--peek{% endif %}"
-        x-data="bqGallery([{% for media in product.media limit: gallery_count %}'{{ media.preview_image | image_url: width: 300 }}'{% unless forloop.last %},{% endunless %}{% endfor %}])"
+        x-data="bqGallery()"
         x-init="$watch('current_variant_featured_media_id', (id) => show(id))"
         @keydown.left.prevent="go(-1)"
         @keydown.right.prevent="go(1)"
       >
-        <div class="bq-gal__side bq-gal__side--left" aria-hidden="true">
-          <img src="{{ product.media[0].preview_image | image_url: width: 300 }}" :src="side(-1)" alt="" width="300" height="360">
-        </div>
-        <div class="bq-gal__side bq-gal__side--right" aria-hidden="true">
-          <img src="{{ product.media[0].preview_image | image_url: width: 300 }}" :src="side(1)" alt="" width="300" height="360">
-        </div>
-
         <div
           class="bq-gal__track"
           x-ref="track"
@@ -92,6 +85,7 @@
             <div
               class="bq-gal__slide{% if forloop.index > gallery_count %} bq-gal__slide--phone{% endif %}"
               data-media="{{ media.id }}"
+              {% if media.media_type != 'image' %}data-poster="{{ media.preview_image | image_url: width: 1400 }}"{% endif %}
             >
               {% case media.media_type %}
                 {% when 'image' %}
@@ -108,6 +102,9 @@
             </div>
           {% endfor %}
         </div>
+
+        <div class="bq-gal__glass bq-gal__glass--left" aria-hidden="true"></div>
+        <div class="bq-gal__glass bq-gal__glass--right" aria-hidden="true"></div>
 
         <p class="bq-gal__count">
           <span class="bq-gal__label">{{ 'labels.gallery' | t }}</span>

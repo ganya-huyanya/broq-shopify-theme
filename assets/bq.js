@@ -99,37 +99,128 @@
     };
   };
 
-  // Product gallery. `thumbs` are small images used for the blurred side columns.
-  // Slides stacked below the gallery on desktop are hidden there, so count only visible ones.
-  window.bqGallery = function (thumbs) {
+  // Product gallery: one endless strip of photos. On desktop the strip runs on
+  // under the blurred side columns, so the next photo slides out from the blur.
+  // Two copies at each end hide the seam: after landing on a copy, the strip
+  // jumps to the real photo, which looks the same.
+  window.bqGallery = function () {
+    const COPIES = 2;
+    const DURATION = 650;
+    const wrap = (k, n) => ((k % n) + n) % n;
+    let track, width, frame = 0, timer = 0, target = null, touching = false;
+
+    const step = () =>
+      track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+    const at = () => Math.round(track.scrollLeft / step()) - COPIES;
+    const place = (k) => { track.scrollLeft = (k + COPIES) * step(); };
+
+    const copy = (slide) => {
+      const el = slide.cloneNode(false);
+      const photo = slide.dataset.poster ? new Image() : slide.querySelector('img').cloneNode();
+      if (slide.dataset.poster) photo.src = slide.dataset.poster;
+      photo.alt = '';
+      el.removeAttribute('data-media');
+      el.dataset.copy = '';
+      el.setAttribute('aria-hidden', 'true');
+      el.append(photo);
+      return el;
+    };
+
     return {
       i: 0,
-      n: thumbs.length || 1,
-      thumbs: thumbs,
+      n: 1,
       init() {
-        this.$nextTick(() => this.measure());
-        window.addEventListener('resize', () => this.measure());
+        this.$nextTick(() => {
+          track = this.$refs.track;
+          this.build();
+          new ResizeObserver(() => { if (track.clientWidth !== width) this.build(); }).observe(track);
+          track.addEventListener('touchstart', () => { touching = true; this.stop(); }, { passive: true });
+          ['touchend', 'touchcancel'].forEach((name) =>
+            track.addEventListener(name, () => { touching = false; this.wait(); }, { passive: true }));
+          track.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) this.stop();
+          }, { passive: true });
+        });
       },
+      // Photos stacked below on desktop are hidden in the strip there.
       slides() {
-        return Array.from(this.$refs.track.children).filter((el) => el.offsetWidth > 0);
+        return Array.from(track.children).filter((el) => !('copy' in el.dataset) && el.offsetWidth > 0);
+      },
+      build() {
+        this.stop();
+        width = track.clientWidth;
+        track.querySelectorAll('[data-copy]').forEach((el) => el.remove());
+        const slides = this.slides();
+        if (!slides.length) return;
+        this.n = slides.length;
+        this.i = Math.min(this.i, this.n - 1);
+        track.prepend(...[-2, -1].map((k) => copy(slides[wrap(k, this.n)])));
+        track.append(...[0, 1].map((k) => copy(slides[wrap(k, this.n)])));
+        track.style.overflowX = this.n > 1 ? '' : 'hidden';
+        place(this.i);
       },
       measure() {
-        const track = this.$refs.track;
-        this.n = this.slides().length || 1;
-        this.i = Math.max(0, Math.min(Math.round(track.scrollLeft / (track.clientWidth || 1)), this.n - 1));
+        if (!track || track.children.length <= COPIES) return;
+        this.i = wrap(at(), this.n);
+        this.wait();
+      },
+      wait() {
+        clearTimeout(timer);
+        timer = setTimeout(() => this.settle(), 120);
+      },
+      // At rest on a copy: swap to the real photo once it is ready to paint.
+      settle() {
+        const here = at();
+        const real = wrap(here, this.n);
+        if (touching || frame || here === real) return;
+        const jump = () => { if (!touching && !frame && at() === here) place(real); };
+        const photo = this.slides()[real].querySelector('img');
+        if (!photo) return jump();
+        photo.loading = 'eager';
+        photo.decode().then(jump, jump);
+      },
+      stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        target = null;
+        track.style.scrollSnapType = '';
+      },
+      glide(to) {
+        this.stop();
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return place(wrap(to, this.n));
+        const from = track.scrollLeft;
+        const distance = (to + COPIES) * step() - from;
+        const start = performance.now();
+        target = to;
+        track.style.scrollSnapType = 'none';
+        const tick = (now) => {
+          const t = Math.min(Math.max((now - start) / DURATION, 0), 1);
+          track.scrollLeft = from + distance * (1 - Math.pow(1 - t, 3));
+          if (t < 1) {
+            frame = requestAnimationFrame(tick);
+          } else {
+            this.stop();
+            this.settle();
+          }
+        };
+        frame = requestAnimationFrame(tick);
       },
       go(direction) {
-        const slides = this.slides();
-        const next = (this.i + direction + slides.length) % slides.length;
-        this.$refs.track.scrollTo({ left: slides[next].offsetLeft, behavior: 'smooth' });
+        if (this.n < 2) return;
+        let to = (target === null ? at() : target) + direction;
+        // Quick clicks can outrun the copies: step back one full round first.
+        const round = to > this.n ? -this.n : to < -1 ? this.n : 0;
+        if (round) {
+          track.style.scrollSnapType = 'none';
+          track.scrollLeft += round * step();
+          to += round;
+        }
+        this.glide(to);
       },
-      // Scroll to a photo by media id; photos stacked below on desktop are skipped.
+      // Show a photo by media id; photos stacked below on desktop are skipped.
       show(id) {
-        const slide = this.slides().find((el) => el.dataset.media === String(id));
-        if (slide) this.$refs.track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
-      },
-      side(direction) {
-        return this.thumbs[(this.i + direction + this.n) % this.n] || this.thumbs[0];
+        const k = this.slides().findIndex((el) => el.dataset.media === String(id));
+        if (k >= 0 && k !== this.i) this.glide(k);
       }
     };
   };
