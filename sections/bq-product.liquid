@@ -265,23 +265,37 @@
           <input type="hidden" name="quantity" value="1">
 
           <div class="bq-buy">
+            {% comment %}
+              One button per state with plain text inside: the STKY sticky cart
+              app copies the submit button into its own bar, where x-show on
+              the text would hide it.
+            {% endcomment %}
             <button
               class="bq-btn"
               type="submit"
               name="add"
-              {% unless variant.available %}disabled{% endunless %}
-              :disabled="button_loading || !current_variant_exists || !current_variant_available"
+              x-show="current_variant_exists && current_variant_available"
+              {% unless variant.available %}style="display: none;"{% endunless %}
+              :disabled="button_loading"
               :class="{ 'is-busy': cart_loading && button_loading }"
             >
-              <span x-show="current_variant_exists && current_variant_available" {% unless variant.available %}style="display: none;"{% endunless %}>
-                {%- if product.metafields.custom.button_text != blank -%}
-                  {{ product.metafields.custom.button_text }}
-                {%- else -%}
-                  {{ 'actions.add_to_cart' | t }}
-                {%- endif -%}
-              </span>
-              <span x-show="current_variant_exists && !current_variant_available" {% if variant.available %}x-cloak{% endif %}>{{ 'labels.sold_out' | t }}</span>
-              <span x-show="!current_variant_exists" x-cloak>{{ 'labels.unavailable' | t }}</span>
+              {%- if product.metafields.custom.button_text != blank -%}
+                {{ product.metafields.custom.button_text }}
+              {%- else -%}
+                {{ 'actions.add_to_cart' | t }}
+              {%- endif -%}
+            </button>
+            <button
+              class="bq-btn"
+              type="button"
+              disabled
+              x-show="current_variant_exists && !current_variant_available"
+              {% if variant.available %}x-cloak{% endif %}
+            >
+              {{- 'labels.sold_out' | t -}}
+            </button>
+            <button class="bq-btn" type="button" disabled x-show="!current_variant_exists" x-cloak>
+              {{- 'labels.unavailable' | t -}}
             </button>
 
             {% if s.show_buy_now %}

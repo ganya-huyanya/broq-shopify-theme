@@ -9,7 +9,7 @@
   {% unless recommendations.performed? %}
     x-data
     x-init="
-      fetch('{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}')
+      fetch('{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=10')
         .then((r) => r.ok ? r.text() : '')
         .then((html) => {
           const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('.bq-rec__inner');
@@ -23,7 +23,15 @@
     <div class="bq-rec__inner">
       <h2 class="bq-rec__title">{{ 'labels.recommended' | t }}</h2>
       <div class="bq-rec__row">
+        {% comment %} Some pieces exist twice, as in stock and made to order. Show each name once. {% endcomment %}
+        {%- assign shown = 0 -%}
+        {%- assign seen = '|' -%}
         {% for product in recommendations.products %}
+          {%- assign name = product.title | strip | downcase | append: '|' -%}
+          {%- assign needle = '|' | append: name -%}
+          {% if seen contains needle or shown >= section.settings.limit %}{% continue %}{% endif %}
+          {%- assign seen = seen | append: name -%}
+          {%- assign shown = shown | plus: 1 -%}
           {% render 'bq-card', product: product, sizes: '(max-width: 767px) 72vw, 25vw' %}
         {% endfor %}
       </div>

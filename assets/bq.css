@@ -348,6 +348,9 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
 .bq-pay { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin-top: 3px; padding: 0 19px; background: rgba(254, 254, 254, .7); color: rgba(0, 0, 0, .7); }
 .bq-pay img { flex: 0 1 auto; width: auto; min-width: 0; max-height: 20px; object-fit: contain; filter: grayscale(1); opacity: .8; }
 
+/* The STKY app's bar holds a copy of the Add to cart button. */
+#satcb_bar .bq-btn { min-width: 120px; padding: 10px 20px; background: #000; color: #fff; text-align: center; }
+
 @media (min-width: 768px) {
   .bq-pdp__grid { display: grid; grid-template-columns: minmax(0, 431fr) minmax(0, 858fr) minmax(0, 432fr); gap: 4px; }
   .bq-pdp__gallery { grid-area: 1 / 2; }
