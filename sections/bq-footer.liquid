@@ -55,7 +55,10 @@
 
     <ul class="bq-foot__links">
       {% for link in menu.links %}
-        {% if link.url contains 'about' %}<li><a href="{{ link.url }}">{{ link.title | strip }}</a></li>{% endif %}
+        {% if link.url contains 'about' %}
+          {% comment %} This menu item has no Ukrainian translation in Shopify. {% endcomment %}
+          <li><a href="{{ link.url }}">{% if request.locale.iso_code == 'uk' %}{{ 'labels.nav_about' | t }}{% else %}{{ link.title | strip }}{% endif %}</a></li>
+        {% endif %}
       {% endfor %}
       {% if settings.social_instagram_link != blank %}
         <li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a></li>

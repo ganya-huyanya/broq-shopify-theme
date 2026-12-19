@@ -52,14 +52,14 @@ button[class^='bq-'] { margin: 0; padding: 0; border: 0; background: none; color
 .bq-nav__link { font: inherit; white-space: nowrap; }
 .bq-nav__muted { color: var(--bq-muted); }
 
-.bq-nav__bar { position: absolute; top: 0; height: 16px; background: rgba(242, 242, 242, .1); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.bq-nav__bar { position: absolute; top: 0; height: 16px; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
 .is-light .bq-nav__bar { background: rgba(0, 0, 0, .1); }
 .bq-nav__bar--wide { left: var(--bq-left); width: 49.8vw; }
 .bq-nav__shop { padding-left: 3.4px; }
-.bq-nav__rest { position: absolute; top: 0; left: 50.2%; right: 3px; display: flex; }
+.bq-nav__rest { position: absolute; top: 0; left: 50.2%; right: 3px; display: flex; gap: 12px; }
 .bq-nav__rest > * { flex: 1 1 auto; }
-.bq-nav__rest > :first-child { flex: 0 0 33.4%; }
-.bq-nav__rest > :nth-child(2) { flex: 0 0 21.5%; }
+.bq-nav__rest > :first-child { flex: 0 0 calc(33.4% - 12px); min-width: max-content; }
+.bq-nav__rest > :nth-child(2) { flex: 0 1 calc(21.5% - 12px); min-width: max-content; }
 .bq-nav__rest > .bq-nav__cart { flex: 0 0 auto; }
 
 .bq-nav__panels,
@@ -345,8 +345,8 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
 .bq-pdp .bq-btn.is-busy { opacity: .6; }
 .bq-pdp .bq-btn--light { margin-top: 3px; background: #fefefe; color: #000; }
 .bq-pdp .bq-btn--light:hover { background: var(--bq-tile); }
-.bq-pay { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 36px; margin-top: 3px; padding: 0 20px; background: rgba(254, 254, 254, .7); color: rgba(0, 0, 0, .7); }
-.bq-pay img { width: auto; max-height: 20px; filter: grayscale(1); opacity: .8; }
+.bq-pay { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin-top: 3px; padding: 0 19px; background: rgba(254, 254, 254, .7); color: rgba(0, 0, 0, .7); }
+.bq-pay img { flex: 0 1 auto; width: auto; min-width: 0; max-height: 20px; object-fit: contain; filter: grayscale(1); opacity: .8; }
 
 @media (min-width: 768px) {
   .bq-pdp__grid { display: grid; grid-template-columns: minmax(0, 431fr) minmax(0, 858fr) minmax(0, 432fr); gap: 4px; }
@@ -361,6 +361,8 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-pdp__sticky::-webkit-scrollbar { display: none; }
   .bq-pdp__sticky > *, .bq-pdp__form > * { flex-shrink: 0; }
   .bq-buy { margin-top: 39px; }
+  /* Five logos on the Ukrainian version. */
+  .bq-pay:has(img:nth-of-type(4)) img { max-height: 15px; }
   .bq-bar { height: 16px; margin-bottom: 2px; }
   .bq-bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 0, 0, .35) 50%, transparent); }
   .bq-gal__slide--phone { display: none; }
