@@ -188,13 +188,17 @@
         track.style.scrollSnapType = '';
       },
       glide(to) {
-        this.stop();
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return place(wrap(to, this.n));
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          this.stop();
+          return place(wrap(to, this.n));
+        }
+        // Keep snapping off between quick clicks, or the strip twitches to a photo.
+        cancelAnimationFrame(frame);
+        track.style.scrollSnapType = 'none';
         const from = track.scrollLeft;
         const distance = (to + COPIES) * step() - from;
         const start = performance.now();
         target = to;
-        track.style.scrollSnapType = 'none';
         const tick = (now) => {
           const t = Math.min(Math.max((now - start) / DURATION, 0), 1);
           track.scrollLeft = from + distance * (1 - Math.pow(1 - t, 3));
