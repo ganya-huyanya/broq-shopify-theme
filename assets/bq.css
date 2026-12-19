@@ -329,7 +329,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
 .bq-rte > :is(p, ul, ol, div) + :is(p, ul, ol, div) { margin-top: 10px; }
 .bq-rte + .bq-rte { margin-top: 10px; }
 .bq-rte :is(ul, ol) { margin: 0; padding-left: 1.2em; list-style: disc; }
-.bq-rte b, .bq-rte strong { font-weight: 500; }
+.bq-rte b, .bq-rte strong { font-weight: 700; }
 .bq-box--shipping .bq-rte { margin-top: 18px; }
 
 .bq-opt + .bq-opt { margin-top: 14px; }
@@ -351,12 +351,15 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
 @media (min-width: 768px) {
   .bq-pdp__grid { display: grid; grid-template-columns: minmax(0, 431fr) minmax(0, 858fr) minmax(0, 432fr); gap: 4px; }
   .bq-pdp__gallery { grid-area: 1 / 2; }
-  .bq-pdp__side { position: relative; z-index: 2; min-width: 0; }
+  /* No z-index here: it would trap the size guide under the header. */
+  .bq-pdp__side { position: relative; min-width: 0; }
   .bq-pdp__side--left { grid-area: 1 / 1; }
   .bq-pdp__side--right { grid-area: 1 / 3; padding-right: 4px; }
-  .bq-pdp__sticky { position: sticky; top: var(--bq-top); display: flex; flex-direction: column; min-height: calc(100vh - var(--bq-top)); }
-  .bq-pdp__side--left .bq-pdp__sticky { padding-top: calc(33vh - var(--bq-top)); }
-  .bq-pdp__side--right .bq-pdp__sticky { justify-content: center; }
+  /* Name and price start on one line, a third of the way down, or higher in
+     short windows. Panels taller than the window scroll on their own. */
+  .bq-pdp__sticky { position: sticky; top: var(--bq-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--bq-top)); padding-top: max(0px, min(32.8vh, 100vh - 440px) - var(--bq-top)); overflow-y: auto; scrollbar-width: none; }
+  .bq-pdp__sticky::-webkit-scrollbar { display: none; }
+  .bq-pdp__sticky > *, .bq-pdp__form > * { flex-shrink: 0; }
   .bq-buy { margin-top: 39px; }
   .bq-bar { height: 16px; margin-bottom: 2px; }
   .bq-bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 0, 0, .35) 50%, transparent); }
@@ -378,7 +381,7 @@ body:not(.index) .bq-about__text { padding-top: 60px; }
   .bq-pdp__gallery { grid-area: 1 / 1 / span 2; }
   .bq-pdp__side--left { grid-area: 1 / 2; }
   .bq-pdp__side--right { grid-area: 2 / 2; }
-  .bq-pdp__side .bq-pdp__sticky { position: static; display: block; min-height: 0; padding-top: 0; }
+  .bq-pdp__side .bq-pdp__sticky { position: static; display: block; max-height: none; padding-top: 0; overflow: visible; }
   .bq-bar { justify-content: flex-start; height: auto; padding: 0 19px; }
   .bq-buy { margin-top: 10px; }
   .bq-gal__side { display: none; }

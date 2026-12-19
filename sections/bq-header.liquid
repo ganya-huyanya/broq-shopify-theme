@@ -166,7 +166,8 @@
 
   {% if current_label != blank %}
     <p class="bq-nav__here bq-nav__here--{{ current_group }}">
-      <span>{% render 'bq-label', label: current_label %}:{{ collection.products_count }}</span>
+      {%- capture here -%}{% render 'bq-label', label: current_label %}{%- endcapture -%}
+      <span>{{ here | strip }}:{{ collection.products_count }}</span>
     </p>
   {% endif %}
 
