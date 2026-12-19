@@ -1,0 +1,133 @@
+{% comment %}
+  BROQ redesign footer: contacts, currency and language, menu, newsletter.
+  The link list is the store's footer menu. Links containing "about" go first,
+  then Instagram (Theme settings > Social media), then the rest, as designed.
+  Menu titles are shown in sentence case by CSS, so Shopify Admin titles and
+  their translations stay as they are.
+{% endcomment %}
+{%- liquid
+  assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
+  assign menu = linklists[section.settings.menu]
+-%}
+<footer id="{{ section.id }}" class="bq-foot">
+  <div class="bq-foot__left">
+    <div class="bq-foot__contacts">
+      {% if settings.bq_whatsapp != blank %}
+        <p>{{ 'labels.footer_chat_intro' | t }} <a href="{{ settings.bq_whatsapp | escape }}" target="_blank" rel="noopener">{{ 'labels.footer_chat' | t }}</a></p>
+      {% endif %}
+      {% if settings.bq_email != blank %}
+        <p>{{ 'labels.footer_email_intro' | t }} <a href="mailto:{{ settings.bq_email | escape }}">{{ settings.bq_email | escape }}</a></p>
+      {% endif %}
+    </div>
+
+    <div class="bq-foot__locale">
+      {% if settings.enable_region and localization.available_countries.size > 1 %}
+        {% form 'localization', id: 'bq-country-form' %}
+          <label for="bq-country">{{ 'labels.currency' | t }}:</label>
+          <span class="bq-foot__select">
+            <span aria-hidden="true">{{ localization.country.currency.symbol }} {{ localization.country.currency.iso_code }}</span>
+            <select id="bq-country" name="country_code" onchange="this.form.submit()">
+              {% for country in localization.available_countries %}
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {{- country.name }} ({{ country.currency.symbol }} {{ country.currency.iso_code }})
+                </option>
+              {% endfor %}
+            </select>
+          </span>
+        {% endform %}
+      {% endif %}
+      {% if settings.enable_language and localization.available_languages.size > 1 %}
+        {% form 'localization', id: 'bq-language-form' %}
+          <label for="bq-language">{{ 'labels.language' | t }}:</label>
+          <span class="bq-foot__select">
+            <span aria-hidden="true">{{ localization.language.endonym_name | capitalize }}</span>
+            <select id="bq-language" name="language_code" onchange="this.form.submit()">
+              {% for language in localization.available_languages %}
+                <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                  {{- language.endonym_name | capitalize -}}
+                </option>
+              {% endfor %}
+            </select>
+          </span>
+        {% endform %}
+      {% endif %}
+    </div>
+
+    <ul class="bq-foot__links">
+      {% for link in menu.links %}
+        {% if link.url contains 'about' %}<li><a href="{{ link.url }}">{{ link.title | strip }}</a></li>{% endif %}
+      {% endfor %}
+      {% if settings.social_instagram_link != blank %}
+        <li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a></li>
+      {% endif %}
+      {% for link in menu.links %}
+        {% unless link.url contains 'about' %}<li><a href="{{ link.url }}">{{ link.title | strip }}</a></li>{% endunless %}
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="bq-foot__right">
+    <div class="bq-foot__news">
+      <h2>{{ 'labels.footer_newsletter' | t }}</h2>
+      <p class="bq-foot__news-text">{{ 'info.footer_newsletter_text' | t }}</p>
+      <p class="bq-foot__news-text bq-foot__news-text--short">{{ 'info.footer_newsletter_text_short' | t }}</p>
+      {% form 'customer', id: 'bq-newsletter', class: 'bq-foot__form' %}
+        {% if form.posted_successfully? %}
+          <div class="bq-foot__message" role="status">{{ 'info.newsletter_success_html' | t }}</div>
+        {% else %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="bq-foot__row">
+            <label class="sr-only" for="bq-newsletter-email">{{ 'labels.email' | t }}</label>
+            <input
+              id="bq-newsletter-email"
+              type="email"
+              name="contact[email]"
+              placeholder="{{ 'labels.footer_email_placeholder' | t }}"
+              autocomplete="email"
+              autocapitalize="off"
+              autocorrect="off"
+              required
+            >
+            <button type="submit">{{ 'labels.footer_sign_up' | t }}</button>
+          </div>
+          {% if form.errors %}
+            <div class="bq-foot__message" role="alert">{{ form.errors | default_errors }}</div>
+          {% endif %}
+        {% endif %}
+      {% endform %}
+      <p class="bq-foot__consent bq-foot__consent--top">{{ 'info.footer_consent_html' | t: link: privacy_url }}</p>
+    </div>
+
+    <div class="bq-foot__legal">
+      {% if shop.enabled_payment_types.size > 0 %}
+        <ul class="bq-foot__pay" aria-label="{{ 'labels.payment' | t }}">
+          {% for type in shop.enabled_payment_types %}
+            <li>{{ type | payment_type_svg_tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <p class="bq-foot__copy">
+        <span class="bq-foot__powered">{{ powered_by_link }}</span>
+        <span><b>© {{ shop.name | upcase }} {{ 'now' | date: '%Y' }}</b> {{ 'labels.footer_crafted' | t }}</span>
+      </p>
+      <p class="bq-foot__consent bq-foot__consent--bottom">{{ 'info.footer_consent_html' | t: link: privacy_url }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "BROQ footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

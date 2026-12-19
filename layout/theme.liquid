@@ -30,6 +30,7 @@
     {% render 'assets' with 'styles.css', preload_stylesheet: true %}
     {{ content_for_header }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
+    {% render 'bq-head' %}
 
     {% comment %} Structured data {% endcomment %}
     {% render 'theme__structured-data' %}
@@ -127,9 +128,8 @@
       </div>
     </header>
 
-    {% comment %} Cart, menu and search {% endcomment %}
+    {% comment %} Cart and search. The mobile menu is part of sections/bq-header.liquid. {% endcomment %}
     {% section 'theme__cart' %}
-    {% section 'theme__menu' %}
     {% section 'theme__search' %}
 
     {% comment %} Main Content {% endcomment %}

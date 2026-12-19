@@ -1,0 +1,5 @@
+{%- comment -%}
+  Price in the redesign's format: "343 EUR".
+  Usage: {% render 'bq-price', cents: product.price %}
+{%- endcomment -%}
+{{- cents | money_without_currency | remove: '.00' | remove: ',00' }} {{ cart.currency.iso_code -}}

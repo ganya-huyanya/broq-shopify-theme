@@ -1,0 +1,33 @@
+{% comment %}
+  BROQ redesign product grid, used on collection pages.
+  #js-results and component__pagination are hooks for the loading code in
+  main.js: the next page's cards are appended to #js-results.
+{% endcomment %}
+<section id="{{ section.id }}" class="bq-shop js-paginationTop">
+  <h1 class="sr-only">{{ collection.title }}</h1>
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div id="js-results" class="bq-grid" :class="{ 'is-loading': pagination_loading }">
+      {% for product in collection.products %}
+        {%- assign eager = false -%}
+        {%- if forloop.index <= 4 and paginate.current_page == 1 -%}{%- assign eager = true -%}{%- endif -%}
+        {% render 'bq-card', product: product, sizes: '(max-width: 767px) 100vw, 25vw', eager: eager %}
+      {% endfor %}
+    </div>
+    {% if collection.products.size == 0 %}
+      <p class="bq-shop__empty">{{ 'info.collection_no_products' | t }}</p>
+    {% else %}
+      {% render 'component__pagination', paginate: paginate %}
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "BROQ product grid",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 40 }
+  ],
+  "enabled_on": { "templates": ["collection"] },
+  "presets": [{ "name": "BROQ product grid" }]
+}
+{% endschema %}

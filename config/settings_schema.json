@@ -2204,5 +2204,45 @@
         "info": "t:schema.social_media.settings.social_vimeo_link.info"
       }
     ]
+  },
+  {
+    "name": "BROQ",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fonts"
+      },
+      {
+        "type": "paragraph",
+        "content": "Upload the .woff2 files in Content > Files, then paste their links here. Until then the site uses Arial."
+      },
+      {
+        "type": "text",
+        "id": "bq_font_text",
+        "label": "ABC Areal (text font) file link"
+      },
+      {
+        "type": "text",
+        "id": "bq_font_title",
+        "label": "Campaign title font file link",
+        "info": "Used for the large title on the home page."
+      },
+      {
+        "type": "header",
+        "content": "Contacts"
+      },
+      {
+        "type": "text",
+        "id": "bq_whatsapp",
+        "label": "WhatsApp link",
+        "info": "For example https://wa.me/380000000000. WhatsApp links stay hidden while this is empty."
+      },
+      {
+        "type": "text",
+        "id": "bq_email",
+        "label": "Email",
+        "default": "hello@broq.world"
+      }
+    ]
   }
 ]

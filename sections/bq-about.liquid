@@ -1,0 +1,58 @@
+{% comment %}
+  BROQ redesign statement with press names set inside the text.
+  The standard text is info.about_statement_html in locales/, where [1], [2]
+  and [3] mark the places of the first, second and third press block. A press
+  block shows its logo if one is uploaded, otherwise its name.
+{% endcomment %}
+{%- liquid
+  if section.settings.text != blank
+    assign text = section.settings.text
+  else
+    assign text = 'info.about_statement_html' | t
+  endif
+-%}
+{%- for block in section.blocks -%}
+  {%- capture press -%}
+    {%- if block.settings.link != blank -%}<a class="bq-about__press" href="{{ block.settings.link }}" target="_blank" rel="noopener">{%- else -%}<span class="bq-about__press">{%- endif -%}
+    {%- if block.settings.logo != blank -%}
+      {{- block.settings.logo | image_url: width: 400 | image_tag: alt: block.settings.name, loading: 'lazy' -}}
+    {%- else -%}
+      {{- block.settings.name | escape -}}
+    {%- endif -%}
+    {%- if block.settings.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+  {%- endcapture -%}
+  {%- assign mark = '[' | append: forloop.index | append: ']' -%}
+  {%- assign text = text | replace: mark, press -%}
+{%- endfor -%}
+<section id="{{ section.id }}" class="bq-about">
+  <div class="bq-about__text">
+    {{ text }}
+    {% if section.settings.link != blank %}
+      <a class="bq-about__more" href="{{ section.settings.link }}">{{ 'labels.read_more' | t }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BROQ statement",
+  "class": "bq-s-about",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Leave empty for the standard translated text. Write [1], [2], [3] where the press names go." },
+    { "type": "url", "id": "link", "label": "Read more link" }
+  ],
+  "blocks": [
+    {
+      "type": "press",
+      "name": "Press name",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Highsnobiety" },
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "url", "id": "link", "label": "Article link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BROQ statement" }]
+}
+{% endschema %}

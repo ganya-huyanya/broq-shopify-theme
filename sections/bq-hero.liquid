@@ -1,0 +1,75 @@
+{% comment %}
+  BROQ redesign hero: full-width image or video, campaign title, link, and a
+  red pill with moving text. The title can be live text (Theme settings > BROQ
+  holds its font) or an uploaded SVG/PNG of the lettering.
+{% endcomment %}
+{%- liquid
+  assign s = section.settings
+  assign mobile_image = s.image_mobile | default: s.image
+  if s.pill_text != blank
+    assign pill = s.pill_text
+  else
+    assign pill = 'info.shipping_free_worldwide' | t
+  endif
+-%}
+<section id="{{ section.id }}" class="bq-hero" {% if s.dark %}data-bq-dark{% endif %}>
+  <div class="bq-hero__media">
+    {% if s.video != blank %}
+      {{ s.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+    {% elsif s.image != blank %}
+      <picture>
+        <source media="(max-width: 767px)" srcset="{{ mobile_image | image_url: width: 800 }} 800w, {{ mobile_image | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {{ s.image | image_url: width: 3000 | image_tag: widths: '1000,1400,1800,2400,3000', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
+      </picture>
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'bq-placeholder' }}
+    {% endif %}
+  </div>
+
+  <div class="bq-hero__text">
+    {% if s.title_image != blank %}
+      <h1 class="bq-hero__lettering">
+        {{ s.title_image | image_url: width: 1600 | image_tag: alt: s.title, sizes: '(max-width: 767px) 92vw, 45vw', loading: 'eager' }}
+      </h1>
+    {% elsif s.title != blank %}
+      <h1 class="bq-hero__title">{{ s.title | escape }}</h1>
+    {% endif %}
+    {% if s.link != blank %}
+      <a class="bq-hero__link" href="{{ s.link }}">
+        {%- if s.link_label != blank -%}{{ s.link_label | escape }}{%- else -%}{{ 'labels.explore_collection' | t }}{%- endif -%}
+      </a>
+    {% endif %}
+  </div>
+
+  {% if s.show_pill %}
+    <div class="bq-pill">
+      <div class="bq-pill__track">
+        <span>{{ pill | escape }}</span>
+        {% for i in (1..7) %}<span aria-hidden="true">{{ pill | escape }}</span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "BROQ hero",
+  "class": "bq-s-hero",
+  "settings": [
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Optional. The main image is used if this is empty." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Optional. Shown instead of the image." },
+    { "type": "checkbox", "id": "dark", "label": "Dark image (white menu text)", "default": true },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "image_picker", "id": "title_image", "label": "Title lettering", "info": "Optional SVG or PNG shown instead of the title text." },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link text", "info": "Leave empty for the translated \"Explore collection\"." },
+    { "type": "header", "content": "Moving text" },
+    { "type": "checkbox", "id": "show_pill", "label": "Show", "default": true },
+    { "type": "text", "id": "pill_text", "label": "Text", "info": "Leave empty for the translated \"Free worldwide shipping\"." }
+  ],
+  "presets": [{ "name": "BROQ hero" }]
+}
+{% endschema %}

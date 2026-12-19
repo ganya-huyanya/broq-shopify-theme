@@ -1,0 +1,247 @@
+{% comment %}
+  BROQ redesign header: one fixed, blurred 16px bar.
+  Desktop: Shop (opens three white link panels), page links, BROQ, Cart.
+  Mobile: Menu, BROQ, Cart; the menu opens in place under the bar.
+
+  Links are blocks. "Group" picks the panel column: 1 = All / Sale,
+  2 = body part, 3 = collections. Labels go through snippets/bq-label.liquid
+  for translation. The grey "Finger:11" line shows on collection pages, under
+  the column its link is in.
+{% endcomment %}
+{%- liquid
+  assign light = false
+  if template.name == 'index'
+    assign light = true
+  endif
+
+  assign all_url = routes.all_products_collection_url
+  assign current_label = ''
+  assign current_group = '1'
+  for block in section.blocks
+    if block.type == 'shop_link' and block.settings.link != blank
+      assign handle = block.settings.link | split: '/collections/' | last | split: '?' | first | split: '/' | first
+      if handle == 'view-all'
+        assign all_url = block.settings.link
+      endif
+      if template.name == 'collection' and handle == collection.handle
+        assign current_label = block.settings.label
+        assign current_group = block.settings.group
+      endif
+    endif
+  endfor
+  if template.name == 'collection' and current_label == blank
+    assign current_label = collection.title
+  endif
+-%}
+
+{%- capture group_1 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'shop_link' and block.settings.group == '1' and block.settings.link != blank -%}
+      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture group_2 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'shop_link' and block.settings.group == '2' and block.settings.link != blank -%}
+      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture group_3 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'shop_link' and block.settings.group == '3' and block.settings.link != blank -%}
+      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'bq-label', label: block.settings.label %}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture panels -%}
+  <ul class="bq-nav__panel">{{ group_1 }}</ul>
+  <ul class="bq-nav__panel">{{ group_2 }}</ul>
+  <div class="bq-nav__panel bq-nav__panel--named">
+    <span class="bq-nav__muted">{{ 'labels.nav_collections' | t }}</span>
+    <ul>{{ group_3 }}</ul>
+  </div>
+{%- endcapture -%}
+
+{%- capture page_links -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'page_link' -%}
+      {%- liquid
+        assign page_url = block.settings.link
+        if page_url == blank and settings.bq_email != blank
+          assign subject = block.settings.label | url_encode | replace: '+', '%20'
+          assign page_url = 'mailto:' | append: settings.bq_email | append: '?subject=' | append: subject
+        endif
+      -%}
+      <a class="bq-nav__link" href="{{ page_url }}" {{ block.shopify_attributes }}>
+        {%- render 'bq-label', label: block.settings.label -%}
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture cart_link -%}
+  <a
+    class="bq-nav__link bq-nav__cart"
+    href="{{ routes.cart_url }}"
+    {% if settings.cart_icon_behavior == 'drawer' or settings.cart_icon_behavior == blank %}
+      @click.prevent="menu = false; openCart()"
+    {% endif %}
+  >
+    {{- 'labels.cart' | t }} (<span x-text="cart.item_count">{{ cart.item_count }}</span>)
+  </a>
+{%- endcapture -%}
+
+<nav
+  id="{{ section.id }}"
+  class="bq-nav{% if light %} is-light{% endif %}"
+  aria-label="{{ 'labels.menu' | t }}"
+  x-data="bqNav({{ light }})"
+  x-init="header_bar_height = 45"
+  :class="{ 'is-light': light, 'is-open': menu }"
+  @keydown.escape.window="shop = false; menu = false"
+>
+  {% if template.name == 'product' %}
+    <a
+      class="bq-nav__back"
+      href="{% if collection %}{{ collection.url }}{% else %}{{ all_url }}{% endif %}"
+      @click="back($event)"
+    >
+      {{- 'labels.nav_back' | t -}}
+    </a>
+  {% endif %}
+
+  <div class="bq-nav__bar bq-nav__bar--wide" x-ref="bar">
+    <div
+      class="bq-nav__shop"
+      @mouseenter="hover(true)"
+      @mouseleave="hover(false)"
+      @click.outside="shop = false"
+      @focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget)) shop = false"
+    >
+      <a
+        class="bq-nav__link"
+        href="{{ all_url }}"
+        role="button"
+        aria-controls="{{ section.id }}-shop"
+        aria-expanded="false"
+        :aria-expanded="shop"
+        @click="press($event)"
+      >
+        {{- 'labels.nav_shop' | t -}}
+      </a>
+      <div
+        id="{{ section.id }}-shop"
+        class="bq-nav__panels"
+        x-show="shop"
+        x-cloak
+      >
+        {{ panels }}
+      </div>
+    </div>
+    <div class="bq-nav__rest">
+      {{ page_links }}
+      <a class="bq-nav__link" href="{{ routes.root_url }}">{{ shop.name | upcase }}</a>
+      {{ cart_link }}
+    </div>
+  </div>
+
+  <div class="bq-nav__bar bq-nav__bar--small">
+    <button
+      class="bq-nav__link"
+      type="button"
+      aria-controls="{{ section.id }}-menu"
+      aria-expanded="false"
+      :aria-expanded="menu"
+      @click="menu = !menu"
+    >
+      <span x-show="!menu">{{ 'labels.menu' | t }}</span>
+      <span x-show="menu" x-cloak>{{ 'labels.nav_close_menu' | t }}</span>
+    </button>
+    <a class="bq-nav__link" href="{{ routes.root_url }}">{{ shop.name | upcase }}</a>
+    {{ cart_link }}
+  </div>
+
+  {% if current_label != blank %}
+    <p class="bq-nav__here bq-nav__here--{{ current_group }}">
+      <span>{% render 'bq-label', label: current_label %}:{{ collection.products_count }}</span>
+    </p>
+  {% endif %}
+
+  <div
+    id="{{ section.id }}-menu"
+    class="bq-nav__menu"
+    x-show="menu"
+    x-cloak
+  >
+    <a class="bq-nav__menu-title" href="{{ all_url }}">{{ 'labels.nav_shop' | t }}</a>
+    <div class="bq-nav__menu-panels">{{ panels }}</div>
+    <div class="bq-nav__menu-pages">{{ page_links }}</div>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "BROQ header",
+  "class": "bq-header",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add shop links and page links as blocks. The WhatsApp number, email and fonts are in Theme settings > BROQ."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shop_link",
+      "name": "Shop link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Group",
+          "options": [
+            { "value": "1", "label": "1: All and sale" },
+            { "value": "2", "label": "2: Body part" },
+            { "value": "3", "label": "3: Collections" }
+          ],
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "type": "page_link",
+      "name": "Page link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "About"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to open an email to the address in Theme settings > BROQ."
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

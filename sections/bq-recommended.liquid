@@ -1,0 +1,43 @@
+{% comment %}
+  BROQ redesign "Recommended" row on the product page. Shopify only fills
+  `recommendations` when this section is requested from the recommendations URL,
+  so the first render is an empty shell that fetches itself.
+{% endcomment %}
+<section
+  id="{{ section.id }}"
+  class="bq-rec"
+  {% unless recommendations.performed? %}
+    x-data
+    x-init="
+      fetch('{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}')
+        .then((r) => r.ok ? r.text() : '')
+        .then((html) => {
+          const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('.bq-rec__inner');
+          if (fresh) $el.replaceChildren(fresh);
+        })
+        .catch(() => {});
+    "
+  {% endunless %}
+>
+  {% if recommendations.performed? and recommendations.products_count > 0 %}
+    <div class="bq-rec__inner">
+      <h2 class="bq-rec__title">{{ 'labels.recommended' | t }}</h2>
+      <div class="bq-rec__row">
+        {% for product in recommendations.products %}
+          {% render 'bq-card', product: product, sizes: '(max-width: 767px) 72vw, 25vw' %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "BROQ recommended",
+  "settings": [
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 8, "step": 1, "default": 4 }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "BROQ recommended" }]
+}
+{% endschema %}

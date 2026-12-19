@@ -1,0 +1,58 @@
+{%- comment -%}
+  BROQ redesign product card: image, then name and price on a grey strip.
+
+  Accepts:
+  - product: {object}
+  - sizes: {string} `sizes` attribute for the image
+  - eager: {boolean} load the image immediately (first row)
+
+  Badges follow the rules of component__product-grid: discounted products show
+  "Sale -N%" unless tagged `ready-stock`; `badge_*` tags and the custom.badge
+  metafield add their own text.
+{%- endcomment -%}
+{%- liquid
+  assign image = product.featured_media.preview_image
+  assign hover_image = product.media[1].preview_image
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="bq-card">
+  <a class="bq-card__link" href="{{ product.url }}">
+    <div class="bq-card__media">
+      {% if image %}
+        {{ image | image_url: width: 1000 | image_tag: widths: '300,450,600,800,1000', sizes: sizes, loading: loading, alt: product.title }}
+        {% if hover_image and settings.product_card_enable_hover %}
+          {{ hover_image | image_url: width: 1000 | image_tag: widths: '300,450,600,800,1000', sizes: sizes, loading: 'lazy', alt: '', class: 'bq-card__hover' }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'bq-placeholder' }}
+      {% endif %}
+      <div class="bq-card__notes">
+        {% unless product.available %}<span>{{ 'labels.sold_out' | t }}</span>{% endunless %}
+        {% if on_sale %}
+          {% unless product.tags contains 'ready-stock' %}
+            {%- assign percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+            <span>{{ 'labels.nav_sale' | t }} -{{ percent }}%</span>
+          {% endunless %}
+        {% endif %}
+        {% for tag in product.tags %}
+          {% if tag contains 'badge_' %}<span>{{ tag | remove: 'badge_' }}</span>{% endif %}
+        {% endfor %}
+        {% if product.metafields.custom.badge != blank %}<span>{{ product.metafields.custom.badge }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="bq-card__text">
+      <p>{{ product.title }}</p>
+      <p>
+        {% if on_sale %}<s>{% render 'bq-price', cents: product.compare_at_price %}</s>{% endif %}
+        {% render 'bq-price', cents: product.price %}
+      </p>
+    </div>
+  </a>
+</article>

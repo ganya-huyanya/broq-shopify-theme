@@ -1,0 +1,369 @@
+{% comment %}
+  BROQ redesign product page.
+  Desktop: gallery in the middle; name and text on the left, price, sizes and
+  cart on the right, both sticky and vertically centred. Phones: one column.
+
+  Product state (selected options, price, availability) comes from
+  script__product and main.js, as in product__main. Those rely on:
+  - .js-product, .options-{section.id}: swapped by the Section Rendering API
+  - x-ref="formContainer" around the gallery and the one product form
+  - .js-slider with [data-slide] children, and .js-{media id} on each slide
+{% endcomment %}
+{%- capture script_product -%}
+  {%- render 'script__product', gallery_style: 'slider', enable_default_selling_plan_widget: false, enable_default_variant: true -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign s = section.settings
+  assign variant = product.selected_or_first_available_variant
+  assign media_count = product.media.size
+
+  # The last photos are stacked under the gallery on desktop, when there are enough.
+  assign stacked = s.stacked
+  assign needed = stacked | plus: 2
+  if media_count < needed
+    assign stacked = 0
+  endif
+  assign gallery_count = media_count | minus: stacked
+
+  assign has_sizes = false
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'size' or option_name contains 'розмір'
+      assign has_sizes = true
+    endif
+  endfor
+
+  # First paragraph is always visible; the rest opens with "More info".
+  assign paragraphs = product.description | split: '</p>'
+  assign intro = product.description
+  assign rest = ''
+  if paragraphs.size > 1
+    assign intro = paragraphs | first | append: '</p>'
+    assign rest = product.description | remove_first: intro
+  endif
+
+  if s.returns == 'earrings'
+    assign returns_text = 'info.accordion_earrings_return_content_html' | t
+  else
+    assign returns_text = 'info.accordion_return_exchange_content_html' | t
+  endif
+-%}
+
+<section
+  id="{{ section.id }}"
+  class="bq-pdp js-product"
+  data-product-url="{{ product.url }}"
+>
+  <div
+    class="bq-pdp__grid"
+    x-data="{{ script_product }}"
+    x-init="attachStandardForm(); initProductForm();"
+    x-ref="formContainer"
+  >
+    {% comment %} Gallery {% endcomment %}
+    <div class="bq-pdp__gallery">
+      <div
+        class="bq-gal"
+        x-data="bqGallery([{% for media in product.media limit: gallery_count %}'{{ media.preview_image | image_url: width: 300 }}'{% unless forloop.last %},{% endunless %}{% endfor %}])"
+        @keydown.left.prevent="go(-1)"
+        @keydown.right.prevent="go(1)"
+      >
+        <div class="bq-gal__side bq-gal__side--left" aria-hidden="true">
+          <img src="{{ product.media[0].preview_image | image_url: width: 300 }}" :src="side(-1)" alt="" width="300" height="360">
+        </div>
+        <div class="bq-gal__side bq-gal__side--right" aria-hidden="true">
+          <img src="{{ product.media[0].preview_image | image_url: width: 300 }}" :src="side(1)" alt="" width="300" height="360">
+        </div>
+
+        <div
+          class="bq-gal__track js-slider"
+          x-ref="track"
+          tabindex="0"
+          role="group"
+          aria-label="{{ 'labels.gallery' | t }}"
+          @scroll.passive="measure()"
+        >
+          {% for media in product.media %}
+            <div
+              class="bq-gal__slide js-{{ media.id }}{% if forloop.index > gallery_count %} bq-gal__slide--phone{% endif %}"
+              data-slide="{{ forloop.index0 }}"
+            >
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {%- assign loading = 'lazy' -%}
+                  {%- if forloop.first -%}{%- assign loading = 'eager' -%}{%- endif -%}
+                  {{ media | image_url: width: 2000 | image_tag: widths: '400,600,800,1000,1400,2000', sizes: '(max-width: 767px) 100vw, 50vw', loading: loading }}
+                {% when 'video' %}
+                  {{ media | video_tag: controls: true, muted: true, loop: true, playsinline: true, image_size: '1000x' }}
+                {% when 'external_video' %}
+                  {{ media | external_video_tag }}
+                {% else %}
+                  {{ media | media_tag }}
+              {% endcase %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <p class="bq-gal__count">
+          <span class="bq-gal__label">{{ 'labels.gallery' | t }}</span>
+          <span x-text="(i + 1) + '/' + n">1/{{ gallery_count }}</span>
+        </p>
+        {% if media_count > 1 %}
+          <button class="bq-gal__arrow bq-gal__arrow--left" type="button" aria-label="{{ 'actions.previous' | t }}" x-show="n > 1" @click="go(-1)">←</button>
+          <button class="bq-gal__arrow bq-gal__arrow--right" type="button" aria-label="{{ 'actions.next' | t }}" x-show="n > 1" @click="go(1)">→</button>
+        {% endif %}
+      </div>
+
+      {% if stacked > 0 %}
+        {% for media in product.media offset: gallery_count %}
+          <figure class="bq-pdp__photo">
+            <div class="bq-gal__side bq-gal__side--left" aria-hidden="true"><img src="{{ media.preview_image | image_url: width: 300 }}" alt="" width="300" height="360" loading="lazy"></div>
+            <div class="bq-gal__side bq-gal__side--right" aria-hidden="true"><img src="{{ media.preview_image | image_url: width: 300 }}" alt="" width="300" height="360" loading="lazy"></div>
+            {{ media.preview_image | image_url: width: 2000 | image_tag: widths: '600,800,1000,1400,2000', sizes: '50vw', loading: 'lazy', alt: media.alt }}
+          </figure>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% comment %} Name and description {% endcomment %}
+    <div class="bq-pdp__side bq-pdp__side--left">
+      <div class="bq-pdp__sticky">
+        <div class="bq-bar"><h1>{{ product.title }}</h1></div>
+        {% if product.description != blank %}
+          <div class="bq-box bq-box--text" x-data="{ more: false }">
+            <div class="bq-rte">{{ intro }}</div>
+            {% if rest != blank or s.show_details %}
+              <div class="bq-rte" x-show="more" x-cloak>
+                {{ rest }}
+                {% if s.show_details %}
+                  {{ 'info.accordion_product_details_content_html' | t }}
+                {% endif %}
+                {% for block in section.blocks %}
+                  {% if block.type == 'detail' %}
+                    <div {{ block.shopify_attributes }}>
+                      {% if block.settings.title != blank %}<p><b>{{ block.settings.title | escape }}</b></p>{% endif %}
+                      {{ block.settings.content }}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              <button class="bq-toggle" type="button" :aria-expanded="more" @click="more = !more">
+                <span x-show="!more">{{ 'labels.more_info' | t }}</span>
+                <span x-show="more" x-cloak>{{ 'labels.less_info' | t }}</span>
+              </button>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% comment %} Price, options, cart {% endcomment %}
+    <div class="bq-pdp__side bq-pdp__side--right" x-data="{ size_guide: false }">
+      <div class="bq-pdp__sticky">
+        {% form 'product', product, class: 'bq-pdp__form', x-ref: 'productForm' %}
+          <div
+            class="bq-bar bq-bar--price"
+            x-data="{
+              prices: { {% for v in product.variants %}{{ v.id }}: '{% render 'bq-price', cents: v.price %}'{% unless forloop.last %}, {% endunless %}{% endfor %} },
+              before: { {% for v in product.variants %}{{ v.id }}: '{% if v.compare_at_price > v.price %}{% render 'bq-price', cents: v.compare_at_price %}{% endif %}'{% unless forloop.last %}, {% endunless %}{% endfor %} }
+            }"
+          >
+            <p>
+              <s x-show="before[current_variant_id]" x-text="before[current_variant_id]" {% unless variant.compare_at_price > variant.price %}style="display: none;"{% endunless %}>
+                {%- render 'bq-price', cents: variant.compare_at_price -%}
+              </s>
+              <span x-text="prices[current_variant_id]">{% render 'bq-price', cents: variant.price %}</span>
+            </p>
+          </div>
+
+          {% unless product.gift_card? %}
+            <div class="bq-box bq-box--shipping" x-data="{ open: false }">
+              {% if product.tags contains 'ready-stock' %}
+                <p>{{ 'info.in_stock_ships' | t }}</p>
+              {% elsif product.tags contains 'preorder' %}
+                {%- assign by_text = 'info.made_to_order_by' | t -%}
+                <p x-data x-init="$el.textContent = {{ by_text | json | escape }}.replace('[date]', bqShipDate({{ s.production_days }}, '{{ request.locale.iso_code }}'))">
+                  {{- 'info.made_to_order_days' | t | replace: '[days]', s.production_days -}}
+                </p>
+              {% endif %}
+              <p>{{ 'info.free_shipping_no_duties' | t }}</p>
+              <div class="bq-rte" x-show="open" x-cloak>
+                <p><b>{{ 'labels.shipping' | t }}</b></p>
+                {{ 'info.accordion_delivery_content_html' | t }}
+                <p><b>{{ 'labels.return_and_exchange' | t }}</b></p>
+                {{ returns_text }}
+              </div>
+              <button class="bq-toggle" type="button" :aria-expanded="open" @click="open = !open">
+                {{- 'labels.shipping_and_returns' | t -}}
+              </button>
+            </div>
+          {% endunless %}
+
+          <div class="options-{{ section.id }}">
+            {% unless product.has_only_default_variant %}
+              <div class="bq-box bq-box--options">
+                {% for product_option in product.options_with_values %}
+                  {%- liquid
+                    assign option_name = product_option.name | downcase
+                    assign is_size = false
+                    if option_name contains 'size' or option_name contains 'розмір'
+                      assign is_size = true
+                    endif
+                    assign position = product_option.position
+                  -%}
+                  {% comment %} A single colour is not a choice, so it is not shown. A single size is worth showing. {% endcomment %}
+                  {% if is_size or product_option.values.size > 1 %}
+                    <div class="bq-opt" role="group" aria-label="{{ product_option.name | escape }}">
+                      <p class="bq-opt__name">
+                        {%- if is_size -%}{{ 'labels.select_size' | t }}{%- else -%}{{ product_option.name }}:{%- endif -%}
+                      </p>
+                      <div class="bq-opt__values">
+                        {% for value in product_option.values %}
+                          {%- assign encoded = value | replace: ' ', '+' | base64_encode -%}
+                          <button
+                            type="button"
+                            class="bq-opt__value{% unless value.available %} is-out{% endunless %}{% if value.selected %} is-on{% endif %}"
+                            :class="{ 'is-on': option{{ position }} == '{{ encoded }}' }"
+                            aria-pressed="{{ value.selected }}"
+                            :aria-pressed="option{{ position }} == '{{ encoded }}'"
+                            {% unless value.available %}title="{{ 'labels.sold_out' | t }}"{% endunless %}
+                            data-variant="{{ value.variant | json | url_encode }}"
+                            data-value="{{ encoded }}"
+                            data-product-url="{{ value.product_url }}"
+                            @click="
+                              option{{ position }} = $event.currentTarget.dataset.value;
+                              handleProductFormChange($event.currentTarget.dataset.variant, 4, '{{ section.id }}', '{{ product.handle }}', '{{ value.product_url }}')
+                            "
+                          >
+                            {{- value -}}
+                          </button>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+                {% if has_sizes and s.table_data != blank %}
+                  <button class="bq-toggle" type="button" aria-haspopup="dialog" @click="size_guide = true">{{ 'labels.size_chart' | t }}</button>
+                {% endif %}
+              </div>
+            {% endunless %}
+
+            <select class="no-js--block hidden" name="id" aria-label="{{ 'labels.options' | t }}" x-model="current_variant_id">
+              {% for v in product.variants %}
+                <option value="{{ v.id }}" {% if v == variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>
+                  {{- v.title }} - {{ v.price | money | strip_html -}}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          {% if product.gift_card? %}
+            <div class="bq-box">{% render 'product__gift-form' %}</div>
+          {% endif %}
+
+          <input type="hidden" name="quantity" value="1">
+
+          <div class="bq-buy">
+            <button
+              class="bq-btn"
+              type="submit"
+              name="add"
+              {% unless variant.available %}disabled{% endunless %}
+              :disabled="button_loading || !current_variant_exists || !current_variant_available"
+              :class="{ 'is-busy': cart_loading && button_loading }"
+            >
+              <span x-show="current_variant_exists && current_variant_available" {% unless variant.available %}style="display: none;"{% endunless %}>
+                {%- if product.metafields.custom.button_text != blank -%}
+                  {{ product.metafields.custom.button_text }}
+                {%- else -%}
+                  {{ 'actions.add_to_cart' | t }}
+                {%- endif -%}
+              </span>
+              <span x-show="current_variant_exists && !current_variant_available" {% if variant.available %}x-cloak{% endif %}>{{ 'labels.sold_out' | t }}</span>
+              <span x-show="!current_variant_exists" x-cloak>{{ 'labels.unavailable' | t }}</span>
+            </button>
+
+            {% if s.show_buy_now %}
+              {% comment %} `new URL('checkout', ...)`: Shopify's locale rewriting breaks a literal "/checkout". {% endcomment %}
+              <button
+                class="bq-btn bq-btn--light"
+                type="button"
+                x-data="{ buying: false }"
+                x-show="current_variant_exists && current_variant_available"
+                :disabled="buying"
+                :class="{ 'is-busy': buying }"
+                @click="
+                  buying = true;
+                  fetch('{{ routes.cart_add_url }}.js', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData($el.closest('form')) })
+                    .then((r) => { if (!r.ok) { throw new Error('add failed'); } return r.json(); })
+                    .then(() => { window.location.href = new URL('checkout', window.location.origin).href; })
+                    .catch(() => { buying = false; });
+                "
+              >
+                {{- 'actions.buy_now' | t -}}
+              </button>
+            {% endif %}
+
+            <div class="bq-pay">
+              <span>{{ 'labels.payment' | t }}</span>
+              <img src="{{ 'payment-visa.svg' | asset_url }}" alt="Visa" width="40" height="13" loading="lazy">
+              <img src="{{ 'payment-applepay.svg' | asset_url }}" alt="Apple Pay" width="42" height="18" loading="lazy">
+              <img src="{{ 'payment-mastercard.svg' | asset_url }}" alt="Mastercard" width="30" height="18" loading="lazy">
+              {% if request.locale.iso_code == 'uk' %}
+                <img src="{{ 'payment-plata.svg' | asset_url }}" alt="Plata by mono" width="50" height="16" loading="lazy">
+                <img src="{{ 'payment-parts.png' | asset_url }}" alt="Купуйте частинами" width="60" height="22" loading="lazy">
+              {% endif %}
+            </div>
+          </div>
+        {% endform %}
+
+        {% for block in section.blocks %}
+          {% if block.type == '@app' %}<div class="bq-box">{% render block %}</div>{% endif %}
+        {% endfor %}
+      </div>
+
+      {% if has_sizes and s.table_data != blank %}
+        {% render 'bq-size-guide', table_data: s.table_data, sizer_text: s.sizer_text %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BROQ product",
+  "settings": [
+    { "type": "range", "id": "stacked", "label": "Large photos under the gallery", "info": "Desktop only. Taken from the end of the product's photos, if at least two are left for the gallery.", "min": 0, "max": 4, "step": 1, "default": 1 },
+    { "type": "range", "id": "production_days", "label": "Business days to make an order", "info": "Used for \"Made to order: ships by ...\" on products tagged preorder.", "min": 1, "max": 30, "step": 1, "default": 10 },
+    { "type": "checkbox", "id": "show_details", "label": "Show material and origin under More info", "default": true },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show the Buy now button", "info": "Not in the redesign. Adds the product and goes straight to checkout.", "default": false },
+    {
+      "type": "select",
+      "id": "returns",
+      "label": "Returns text",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "earrings", "label": "Earrings (no returns)" }
+      ],
+      "default": "standard"
+    },
+    { "type": "header", "content": "Size guide" },
+    { "type": "textarea", "id": "table_data", "label": "Size table", "info": "One row per line, columns split by |. The first row is the header. Leave empty to hide the size chart." },
+    { "type": "richtext", "id": "sizer_text", "label": "Free ring sizer text", "info": "This line is hidden in the size guide while empty." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "detail",
+      "name": "More info text",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "richtext", "id": "content", "label": "Text" }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "BROQ product" }]
+}
+{% endschema %}

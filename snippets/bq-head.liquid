@@ -1,0 +1,20 @@
+{% comment %}
+  BROQ redesign: fonts, styles and scripts. Rendered in layout/theme.liquid
+  after custom.css, so the redesign wins over the older tweaks there.
+
+  The two brand fonts are commercial and are not in this repo. Upload the
+  .woff2 files in Shopify admin (Content > Files) and paste their URLs into
+  Theme settings > BROQ. Until then the design falls back to Arial.
+{% endcomment %}
+{%- if settings.bq_font_text != blank or settings.bq_font_title != blank -%}
+  <style>
+    {%- if settings.bq_font_text != blank -%}
+      @font-face { font-family: 'ABC Areal'; src: url('{{ settings.bq_font_text }}') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    {%- endif -%}
+    {%- if settings.bq_font_title != blank -%}
+      @font-face { font-family: 'BROQ Title'; src: url('{{ settings.bq_font_title }}') format('woff2'); font-display: swap; }
+    {%- endif -%}
+  </style>
+{%- endif -%}
+{{ 'bq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bq.js' | asset_url }}" defer></script>

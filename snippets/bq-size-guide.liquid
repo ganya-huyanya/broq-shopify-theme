@@ -1,0 +1,87 @@
+{% comment %}
+  BROQ redesign size guide: a panel from the right, full screen on phones.
+  Opened with `size_guide = true` in the surrounding Alpine scope.
+
+  Accepts:
+  - table_data: {string} rows split by line, cells by "|"; the first row is the header
+  - sizer_text: {string} text for "Free ring sizer"; that line is hidden when empty
+{% endcomment %}
+{%- assign rows = table_data | strip | newline_to_br | split: '<br />' -%}
+<div
+  class="bq-guide"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="bq-guide-title"
+  x-show="size_guide"
+  x-cloak
+  x-effect="enable_body_scrolling = !size_guide"
+  @keydown.escape.window="size_guide = false"
+>
+  <div class="bq-guide__shade" aria-hidden="true" @click="size_guide = false"></div>
+  <div class="bq-guide__panel" x-trap="size_guide">
+    <div class="bq-guide__top">
+      <h2 id="bq-guide-title">{{ 'labels.size_guide_title' | t }}</h2>
+      <button type="button" @click="size_guide = false">{{ 'actions.close' | t }}</button>
+    </div>
+
+    <div class="bq-guide__scroll" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            {%- assign header_cells = rows.first | strip | split: '|' -%}
+            {% for cell in header_cells %}
+              {%- assign name = cell | strip -%}
+              <th scope="col">
+                {%- case name -%}
+                  {%- when 'Diameter (mm)' -%}{{ 'info.size_chart_diameter_header' | t }}
+                  {%- when 'Circumference (mm)' -%}{{ 'info.size_chart_circumference_header' | t }}
+                  {%- else -%}{{ name | escape }}
+                {%- endcase -%}
+              </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows offset: 1 %}
+            {%- assign cells = row | strip | split: '|' -%}
+            {% if cells.size > 1 %}
+              <tr>{% for cell in cells %}<td>{{ cell | strip | escape }}</td>{% endfor %}</tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bq-guide__more">
+      <details>
+        <summary>{{ 'labels.size_guide_measure' | t }}</summary>
+        <div>{{ 'info.accordion_how_to_measure_content_html' | t }}</div>
+      </details>
+      {% if sizer_text != blank %}
+        <details>
+          <summary>{{ 'labels.size_guide_sizer' | t }}</summary>
+          <div>{{ sizer_text }}</div>
+        </details>
+      {% endif %}
+      <details>
+        <summary>{{ 'labels.size_guide_when' | t }}</summary>
+        <div>{{ 'info.size_guide_when_html' | t }}</div>
+      </details>
+      <details>
+        <summary>{{ 'labels.size_guide_choose' | t }}</summary>
+        <div>{{ 'info.size_guide_choose_html' | t }}</div>
+      </details>
+      <details>
+        <summary>{{ 'labels.size_guide_gift' | t }}</summary>
+        <div>{{ 'info.size_guide_gift_html' | t }}</div>
+      </details>
+    </div>
+
+    {% if settings.bq_whatsapp != blank %}
+      <p class="bq-guide__chat">
+        {{ 'info.size_guide_unsure' | t }} →
+        <a href="{{ settings.bq_whatsapp | escape }}" target="_blank" rel="noopener">{{ 'info.size_guide_chat' | t }}</a>
+      </p>
+    {% endif %}
+  </div>
+</div>

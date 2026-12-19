@@ -1,0 +1,40 @@
+{% comment %}
+  BROQ redesign carousel of one collection: three full tiles with a blurred
+  half tile on each side. On phones it is a plain swipeable row with captions.
+{% endcomment %}
+{%- assign s = section.settings -%}
+<section id="{{ section.id }}" class="bq-rail" x-data="bqRail({{ s.start | minus: 1 }})">
+  <div class="bq-rail__window">
+    <div class="bq-rail__track" x-ref="track">
+      {% for product in s.collection.products limit: s.limit %}
+        {% render 'bq-card', product: product, sizes: '(max-width: 767px) 72vw, 25vw' %}
+      {% else %}
+        {% for i in (1..5) %}
+          <article class="bq-card"><div class="bq-card__media">{{ 'product-1' | placeholder_svg_tag: 'bq-placeholder' }}</div></article>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <span class="bq-rail__fade bq-rail__fade--left" aria-hidden="true"></span>
+    <span class="bq-rail__fade bq-rail__fade--right" aria-hidden="true"></span>
+    <button class="bq-rail__arrow bq-rail__arrow--left" type="button" aria-label="{{ 'actions.previous' | t }}" @click="go(-1)">←</button>
+    <button class="bq-rail__arrow bq-rail__arrow--right" type="button" aria-label="{{ 'actions.next' | t }}" @click="go(1)">→</button>
+  </div>
+  {% if s.collection != blank %}
+    <a class="bq-rail__all" href="{{ s.collection.url }}">
+      <span>{% if s.link_label != blank %}{{ s.link_label | escape }}{% else %}{{ 'labels.explore_new_items' | t }}{% endif %}</span>
+    </a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "BROQ carousel",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 20, "step": 1, "default": 12 },
+    { "type": "range", "id": "start", "label": "Product centred on load", "min": 1, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link text", "info": "Leave empty for the translated \"Explore all new items\"." }
+  ],
+  "presets": [{ "name": "BROQ carousel" }]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+{%- comment -%}
+  Short labels typed in the theme editor (menu links, photo notes) are written
+  in English and swapped for a locale key here, because Shopify's own
+  translations of section settings are lost when the theme is duplicated.
+  Any label not listed is printed as typed.
+
+  Usage: {% render 'bq-label', label: block.settings.label %}
+{%- endcomment -%}
+{%- assign key = label | strip | downcase -%}
+{%- case key -%}
+  {%- when 'all' -%}{{ 'labels.nav_all' | t }}
+  {%- when 'sale' -%}{{ 'labels.nav_sale' | t }}
+  {%- when 'ready to ship' -%}{{ 'labels.nav_ready_to_ship' | t }}
+  {%- when 'new in' -%}{{ 'labels.nav_new_in' | t }}
+  {%- when 'ear' -%}{{ 'labels.nav_ear' | t }}
+  {%- when 'neck' -%}{{ 'labels.nav_neck' | t }}
+  {%- when 'finger' -%}{{ 'labels.nav_finger' | t }}
+  {%- when 'custom orders' -%}{{ 'labels.nav_custom_orders' | t }}
+  {%- when 'about' -%}{{ 'labels.nav_about' | t }}
+  {%- when 'new item' -%}{{ 'labels.note_new_item' | t }}
+  {%- when 'custom order' -%}{{ 'labels.note_custom_order' | t }}
+  {%- when 'made to order' -%}{{ 'labels.note_made_to_order' | t }}
+  {%- else -%}{{ label }}
+{%- endcase -%}
